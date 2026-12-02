@@ -2,6 +2,8 @@
 
 Personal portfolio of Wen (胡镜文), digital artist — Daz3D, Blender and Unreal Engine.
 
+Live site: https://ella020514.github.io
+
 One URL, two layouts: screens 760px wide or narrower get the phone layout, wider screens get the desktop layout. Nothing needs to be configured; the page switches by itself.
 
 - **Entry page** — WEN STUDIO logo and loading bar, then ENTER (this click also unlocks the background music). Entering plays a blue chip-block transition that reveals the home page while the logo flies into the top bar.
