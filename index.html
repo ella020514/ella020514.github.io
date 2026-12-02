@@ -1,10 +1,18 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>WEN STUDIO · Portfolio</title><meta name="description" content="Portfolio of Wen (Hu Jingwen), digital artist — Unreal Engine environments, Daz3D characters and 2D illustration."><meta name="author" content="Wen (胡镜文)"><meta name="theme-color" content="#E7E8EB"><meta property="og:type" content="website"><meta property="og:site_name" content="WEN STUDIO"><meta property="og:title" content="WEN STUDIO · Wen Portfolio"><meta property="og:description" content="Portfolio of Wen (Hu Jingwen), digital artist — Unreal Engine environments, Daz3D characters and 2D illustration."><meta property="og:url" content="https://ella020514.github.io/ella-sportfoliowebsite/"><meta name="twitter:card" content="summary"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WEN STUDIO · Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+
+
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin.woff2) format("woff2-variations"),url(fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/is-400.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-display:swap;font-weight:400;src:url(fonts/is-400i.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jbm-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(fonts/jbm-500.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/noto-sc-400.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-display:swap;font-weight:500 600;src:url(fonts/noto-sc-500.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-display:swap;font-weight:700 900;src:url(fonts/noto-sc-700.woff2) format("woff2")}
+</style>
 <style>
 /* layout: H · 数字化分层 — full-bleed light stage, rotary menu left, bust bottom-right,
    mesh layer wiped away by a blue scan line, then the girl says hi and watches the menu */
@@ -210,7 +218,9 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
 .wk-panel .sheen{position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 35%)}
 .wk-panel .lbl{position:absolute;left:18px;top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .wk-panel:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
-.wk-title{position:absolute;left:5vw;bottom:15vh;margin:0;z-index:3;font-size:8vw;font-weight:800;font-stretch:118%;letter-spacing:-.035em;line-height:.8;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.wk-title .wk-no{display:block;font-family:var(--mono);font-size:12px;font-weight:500;font-stretch:100%;letter-spacing:.24em;line-height:1;margin:0 0 1.1em .2em}
+.wk-title .wk-nm{display:block;white-space:nowrap}
+.wk-title{position:absolute;left:5vw;bottom:15vh;margin:0;z-index:3;font-size:6.4vw;font-weight:800;font-stretch:118%;letter-spacing:-.035em;line-height:.8;color:#fff;mix-blend-mode:difference;pointer-events:none}
 .wk-meta{position:absolute;left:4vw;right:4vw;top:13vh;z-index:3;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-2)}
 .wk-now{position:absolute;left:5vw;bottom:5vh;z-index:3;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .wk-now .np{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent)}
@@ -248,7 +258,7 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
 .lb-bar .t small{font-family:var(--cjk);color:var(--ink-3);font-size:12px;margin-left:8px}
 .lb-bar button{font:inherit;letter-spacing:inherit;background:rgba(255,255,255,.6);border:1px solid rgba(17,18,22,.2);border-radius:999px;padding:10px 16px;cursor:pointer;color:var(--ink)}
 .lb-bar button:hover,.lb-bar button:focus-visible{background:var(--ink);color:#fff;outline:none}
-@media (max-width:760px){ .wk-side{display:none} .wk-title{font-size:13vw} .lb-bar{flex-wrap:wrap;justify-content:center;width:90vw} }
+@media (max-width:760px){ .wk-side{display:none} .wk-title{font-size:9.5vw} .lb-bar{flex-wrap:wrap;justify-content:center;width:90vw} }
 
 /* 背景音乐开关 */
 #bgm{position:fixed;left:50%;top:30px;transform:translateX(-50%);z-index:40;display:flex;flex-direction:row;align-items:center;gap:10px;
@@ -385,7 +395,7 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
   .wk-meta{top:88px;left:20px;right:20px;flex-direction:column;gap:6px}
   .wk-top{padding:20px}
   .wk-top .r span{display:none}
-  .wk-title{left:20px;bottom:auto;top:calc(47% + 30vw);font-size:14vw}
+  .wk-title{left:20px;bottom:auto;top:calc(47% + 30vw);font-size:9.5vw}
   .wk-now{left:20px;right:20px;bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px));gap:10px 16px}
   .m-swipe{display:block;position:absolute;left:20px;bottom:max(30px,env(safe-area-inset-bottom));font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--ink-3);z-index:3}
   .lb-bar{gap:10px}
@@ -703,6 +713,33 @@ main::before{content:"";position:absolute;inset:-25%;pointer-events:none;
   #album .ab-top .ab-back{margin-right:56px}   /* 手机上右上角是音乐按钮，返回键往左让一点 */
 }
 
+/* ===================== ABOUT：Hi, It's me. / 工具图标 / 邮箱弹出复制 ===================== */
+.ab-name.ab-hello{font-size:min(19vw,36vh)}   /* 和原来的 Ella 同一种字体和排版，字多了两个，字号按比例收小 */
+.back .rows .sg{font-weight:400;display:inline-flex;align-items:center;gap:6px}
+.back .rows .zod{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.95}
+.ab-row dd.tools{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px 16px;padding:4px 0 14px;max-width:250px}
+.tl{position:relative;height:36px;display:inline-grid;place-items:center;transition:transform .3s cubic-bezier(.16,1,.3,1),filter .3s;outline:none;filter:drop-shadow(0 4px 6px rgba(17,18,22,.12))}
+.tl img{display:block;width:auto}
+.tl:hover,.tl:focus-visible{transform:translateY(-3px);filter:drop-shadow(0 9px 10px rgba(17,18,22,.2))}
+.tl .tip{position:absolute;top:calc(100% + 7px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink-3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:2}
+.tl:hover .tip,.tl:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.ab-row dd.sx{position:relative}
+.ab-row:has(.mail-pop:not([hidden])){position:relative;z-index:8}   /* 弹窗盖在下面的简介上 */
+.mail-pop{position:absolute;right:0;top:calc(100% + 4px);z-index:6;width:max-content;max-width:min(300px,86vw);display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:14px 16px;border-radius:14px;
+  background:rgba(255,255,255,.96);border:1px solid rgba(17,18,22,.12);box-shadow:0 22px 44px -22px rgba(17,18,22,.45);text-align:right}
+.mail-pop[hidden]{display:none}
+.mail-pop .k{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--ink-4)}
+.mail-pop .addr{font-size:14px;color:var(--ink);user-select:all;-webkit-user-select:all;word-break:break-all}
+.mail-pop .ab-back{padding:8px 14px}
+#abMailBtn[aria-expanded="true"]{background:var(--ink);color:#F4F5F7;border-color:var(--ink)}
+#abMailBtn[aria-expanded="true"] .tip{opacity:0!important}
+@media (prefers-reduced-motion:no-preference){.mail-pop:not([hidden]){animation:mailIn .32s cubic-bezier(.16,1,.3,1)}}
+@keyframes mailIn{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:760px){
+  #about .ab-name.ab-hello{font-size:22vw}
+  .ab-row dd.tools{max-width:none}
+}
+
 /* ===================== 首页入场：各部分错开出现（只在从进入页进来时播一次） ===================== */
 @keyframes hDown{from{opacity:0;translate:0 -100%}to{opacity:1;translate:0 0}}
 @keyframes hFade{from{opacity:0}}
@@ -755,7 +792,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
     <div class="tb-nav" role="navigation" aria-label="页面导航" id="tbNav"></div>
     <div class="meta-top">
       <div class="col"><span>INDEX</span><span id="idxText">02 / 05</span></div>
-      <div class="col"><span>RENDER</span><span>DAZ G9 · IRAY</span></div>
+      <div class="col"><span aria-hidden="true">&nbsp;</span><span id="hdDate">2026/12/2</span></div>
     </div>
     <div class="lang" id="lang" role="group" aria-label="简体 / 繁體"><button type="button" data-lang="s" aria-pressed="true">简</button><span aria-hidden="true">/</span><button type="button" data-lang="t" aria-pressed="false">繁</button></div>
   </header>
@@ -778,7 +815,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
   </footer>
 </main>
 
-<section id="about" aria-label="关于 Ella" aria-hidden="true">
+<section id="about" aria-label="关于 Wen" aria-hidden="true">
   <div class="ab-cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="ab-top">
     <a class="brand" href="#" id="abLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
@@ -786,27 +823,27 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
   </div>
   <div class="ab-label">(01) — ABOUT · 关于<br><span>PROFILE / 2026</span></div>
 
-  <h1 class="ab-name" aria-label="Ella"><span class="clip"><span class="ch">E</span></span><span class="clip"><span class="ch">l</span></span><span class="clip"><span class="ch">l</span></span><span class="clip"><span class="ch">a</span></span></h1>
+  <h1 class="ab-name ab-hello" aria-label="Hello."><span class="clip"><span class="ch">H</span></span><span class="clip"><span class="ch">e</span></span><span class="clip"><span class="ch">l</span></span><span class="clip"><span class="ch">l</span></span><span class="clip"><span class="ch">o</span></span><span class="clip"><span class="ch">.</span></span></h1>
 
   <div class="ab-stage">
-    <div class="card" id="card" tabindex="0" role="button" aria-label="Ella 的个人卡片。拖动旋转，点击或按回车翻面">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Wen 的个人卡片。拖动旋转，点击或按回车翻面">
       <div class="face front">
-        <img src="about/ella.webp" alt="Ella 的照片">
+        <img src="about/ella.webp" alt="Wen 的照片">
         <img src="about/ella2.webp" alt="" class="alt" id="photoAlt" aria-hidden="true">
         <div class="shade"></div>
         <div class="holo" id="holo"></div>
         <div class="glare" id="glare"></div>
         <div class="inset"></div>
         <div class="ftop"><span>No.01</span><span>◂ PORTFOLIO</span></div>
-        <div class="fbot"><div><b>Ella</b><small>DIGITAL ARTIST</small></div><div class="age">AGE<em>24</em></div></div>
+        <div class="fbot"><div><b>Wen</b><small>DIGITAL ARTIST</small></div><div class="age">AGE<em>24</em></div></div>
       </div>
       <div class="face back" aria-hidden="true">
         <div class="grid"></div>
         <div class="holo" id="holoB" style="mix-blend-mode:overlay;opacity:.35"></div>
         <div class="inset"></div>
         <div class="ftop"><span>PROFILE</span><span>No.01</span></div>
-        <div class="mono">E</div>
-        <div class="rows"><div><span>NAME</span>ELLA</div><div><span>AGE</span>24</div><div><span>SIGN</span>TAURUS</div><div><span>MAIL</span><i class="em">Hujingwen13731@163.com</i></div></div>
+        <div class="mono">W</div>
+        <div class="rows"><div><span>NAME</span>WEN</div><div><span>AGE</span>24</div><div><span>SIGN</span><b class="sg"><svg class="zod" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15.2" r="5.6"/><path d="M3.6 3.4c.9 4.6 3.9 6.2 8.4 6.2s7.5-1.6 8.4-6.2"/></svg>TAURUS</b></div><div><span>MAIL</span><i class="em">mygmailwew137@gmail.com</i></div></div>
         <div class="bars" id="bars"></div>
       </div>
     </div>
@@ -817,12 +854,12 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
   <div class="ab-info">
     <div class="rule"></div>
     <dl style="margin:0">
-      <div class="ab-row"><dt>NAME<small>姓名</small></dt><dd>Ella<small>镜文</small></dd></div>
+      <div class="ab-row"><dt>NAME<small>姓名</small></dt><dd>Wen<small>胡镜文</small></dd></div>
       <div class="ab-row"><dt>ROLE<small>职业</small></dt><dd>Digital Artist<small>数字艺术家</small></dd></div>
-      <div class="ab-row"><dt>MAIL<small>邮箱</small></dt><dd><a class="ab-link" href="mailto:Hujingwen13731@163.com">Hujingwen13731@163.com</a></dd></div>
-      <div class="ab-row"><dt>SOCIAL<small>社交</small></dt><dd class="sx"><a href="mailto:Hujingwen13731@163.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.3" y="4.3" width="19.4" height="15.4" rx="4"/><path d="M6.5 9l5.5 4 5.5-4"/></svg><span class="tip" aria-hidden="true">EMAIL</span></a><a href="https://www.artstation.com/ella0514_2002" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation"><i class="ico" style="--m:url(icons/artstation.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">ARTSTATION</span></a><a href="https://www.linkedin.com/in/jingwen-hu-007972449/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="ico" style="--m:url(icons/linkedin.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">LINKEDIN</span></a><a href="https://www.instagram.com/ellaowo__/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="ico" style="--m:url(icons/instagram.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">INSTAGRAM</span></a></dd></div>
+      <div class="ab-row"><dt>SOFTWARE<small>软件</small></dt><dd class="tools"><span class="tl" tabindex="0" title="Blender"><img src="icons/tools/blender.png" alt="Blender" style="height:22px"><span class="tip" aria-hidden="true">BLENDER</span></span><span class="tl" tabindex="0" title="Unreal Engine"><img src="icons/tools/ue.png" alt="Unreal Engine" style="height:34px"><span class="tip" aria-hidden="true">UNREAL ENGINE</span></span><span class="tl" tabindex="0" title="Daz 3D"><img src="icons/tools/daz.png" alt="Daz 3D" style="height:34px"><span class="tip" aria-hidden="true">DAZ 3D</span></span><span class="tl" tabindex="0" title="Premiere Pro"><img src="icons/tools/pr.png" alt="Premiere Pro" style="height:28px"><span class="tip" aria-hidden="true">PREMIERE PRO</span></span><span class="tl" tabindex="0" title="After Effects"><img src="icons/tools/ae.png" alt="After Effects" style="height:28px"><span class="tip" aria-hidden="true">AFTER EFFECTS</span></span><span class="tl" tabindex="0" title="Photoshop"><img src="icons/tools/ps.png" alt="Photoshop" style="height:28px"><span class="tip" aria-hidden="true">PHOTOSHOP</span></span></dd></div>
+      <div class="ab-row"><dt>SOCIAL<small>社交</small></dt><dd class="sx"><div class="mail-pop" id="abMailPop" role="dialog" aria-label="邮箱" hidden><span class="k">EMAIL · 邮箱</span><span class="addr" id="abMailAddr">mygmailwew137@gmail.com</span><button type="button" class="ab-back" id="abMailCopy">复制 · COPY</button></div><a href="#" id="abMailBtn" role="button" aria-label="Email" title="Email" aria-expanded="false" aria-controls="abMailPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.3" y="4.3" width="19.4" height="15.4" rx="4"/><path d="M6.5 9l5.5 4 5.5-4"/></svg><span class="tip" aria-hidden="true">EMAIL</span></a><a href="https://www.artstation.com/ella0514_2002" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation"><i class="ico" style="--m:url(icons/artstation.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">ARTSTATION</span></a><a href="https://www.linkedin.com/in/jingwen-hu-007972449/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="ico" style="--m:url(icons/linkedin.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">LINKEDIN</span></a><a href="https://www.instagram.com/wenowo_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="ico" style="--m:url(icons/instagram.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">INSTAGRAM</span></a></dd></div>
     </dl>
-    <p class="ab-bio"><span class="cn">我是镜文（Ella），一名数字艺术家，用 Daz3D、Blender 和 Unreal Engine 把脑海里的奇幻画面做成看得见的作品，擅长数字人物与场景氛围。我也会借助 Claude、Codex 等 AI 工具完成网页和技术环节。希望有机会和你合作角色、场景和视觉方向的项目。</span><span class="en">I'm Jingwen (Ella), a digital artist who turns imagined worlds into finished visuals with Daz3D, Blender, and Unreal Engine. I focus on digital humans and atmospheric scenes, and I use AI tools like Claude and Codex for the web and technical side of my work. I'd love to collaborate on character, environment, or visual projects.</span></p>
+    <p class="ab-bio"><span class="cn">我是镜文（Wen），一名数字艺术家，用 Daz3D、Blender 和 Unreal Engine 把脑海里的奇幻画面做成看得见的作品，擅长数字人物与场景氛围。我也会借助 Claude、Codex 等 AI 工具完成网页和技术环节。希望有机会和你合作角色、场景和视觉方向的项目。</span><span class="en">I'm Jingwen (Wen), a digital artist who turns imagined worlds into finished visuals with Daz3D, Blender, and Unreal Engine. I focus on digital humans and atmospheric scenes, and I use AI tools like Claude and Codex for the web and technical side of my work. I'd love to collaborate on character, environment, or visual projects.</span></p>
     <button class="ab-works" type="button" id="abWorks">See my works <small>查看作品</small> <span aria-hidden="true">→</span></button>
   </div>
 </section>
@@ -833,15 +870,16 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
     <a class="brand" href="#" id="ctLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
     <button class="ab-back" type="button" id="ctBack">← BACK<span class="bk-cn"> · 返回</span></button>
   </div>
-  <div class="ab-label">(05) — CONTACT · 联系<br><span>MAIL / SOCIAL</span></div>
+  <div class="ab-label">(05) — CONTACT · 联系<br><span>MAIL / WECHAT / SOCIAL</span></div>
   <h1 class="ab-name ct-name" aria-label="Contact"><span class="clip"><span class="ch">C</span></span><span class="clip"><span class="ch">o</span></span><span class="clip"><span class="ch">n</span></span><span class="clip"><span class="ch">t</span></span><span class="clip"><span class="ch">a</span></span><span class="clip"><span class="ch">c</span></span><span class="clip"><span class="ch">t</span></span></h1>
   <div class="ct-info">
     <div class="rule"></div>
     <dl style="margin:0">
-      <div class="ab-row"><dt>EMAIL<small>邮箱</small></dt><dd><a id="ctMail" href="mailto:Hujingwen13731@163.com">Hujingwen13731@163.com</a><button class="ab-back ct-copy" id="ctCopy" type="button">COPY · 复制</button></dd></div>
+      <div class="ab-row"><dt>EMAIL<small>邮箱</small></dt><dd><a id="ctMail" href="mailto:mygmailwew137@gmail.com">mygmailwew137@gmail.com</a><button class="ab-back ct-copy" id="ctCopy" type="button">COPY · 复制</button></dd></div>
+      <div class="ab-row"><dt>WECHAT<small>微信</small></dt><dd><span class="ct-handle" id="ctWx">h13798212265</span><button class="ab-back ct-copy" id="ctWxCopy" type="button">COPY · 复制</button></dd></div>
       <div class="ab-row"><dt>ARTSTATION<small>作品平台</small></dt><dd><span class="ct-handle">ella0514_2002</span><span class="sx"><a href="https://www.artstation.com/ella0514_2002" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation"><i class="ico" style="--m:url(icons/artstation.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">ARTSTATION</span></a></span></dd></div>
       <div class="ab-row"><dt>LINKEDIN<small>职业主页</small></dt><dd><span class="ct-handle">jingwen-hu</span><span class="sx"><a href="https://www.linkedin.com/in/jingwen-hu-007972449/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="ico" style="--m:url(icons/linkedin.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">LINKEDIN</span></a></span></dd></div>
-      <div class="ab-row"><dt>INSTAGRAM<small>日常</small></dt><dd><span class="ct-handle">@ellaowo__</span><span class="sx"><a href="https://www.instagram.com/ellaowo__/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="ico" style="--m:url(icons/instagram.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">INSTAGRAM</span></a></span></dd></div>
+      <div class="ab-row"><dt>INSTAGRAM<small>日常</small></dt><dd><span class="ct-handle">@wenowo_</span><span class="sx"><a href="https://www.instagram.com/wenowo_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="ico" style="--m:url(icons/instagram.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">INSTAGRAM</span></a></span></dd></div>
     </dl>
   </div>
 </section>
@@ -899,15 +937,15 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
 
   <div class="wk-persp"><div class="wk-ringin" id="wkRingIn"><div class="wk-ring" id="wkRing"></div></div></div>
 
-  <h2 class="wk-title fd" id="wkTitle">SCENE 01</h2>
-  <div class="wk-meta fd"><span>(02) — WORKS · 作品 / DAZ · IRAY RENDERS</span><span>3 PROJECTS · 2026</span></div>
+  <h2 class="wk-title fd" id="wkTitle"><span class="wk-no">SCENE 01</span><span class="wk-nm">Galaxy Station</span></h2>
+  <div class="wk-meta fd"><span>(02) — WORKS · 作品 / UNREAL ENGINE · DAZ</span><span>4 PROJECTS · 2026</span></div>
   <div class="wk-now fd">
     <span class="np"><span class="dot pulse"></span>NOW PLAYING</span>
     <span class="nm" id="wkName"></span>
     <button class="wk-cta" type="button" id="wkView"><span>View project · 放大观看</span><span class="ar" aria-hidden="true">→</span></button>
   </div>
   <div class="wk-side fd">
-    <div class="wk-num"><b><span id="wkNum" style="font-size:inherit;color:inherit">01</span><span> / 03</span></b><small>滚动切换 · SCROLL</small></div>
+    <div class="wk-num"><b><span id="wkNum" style="font-size:inherit;color:inherit">01</span><span> / 04</span></b><small>滚动切换 · SCROLL</small></div>
     <div class="wk-arrows"><button class="p" type="button" id="wkPrev" aria-label="上一个作品">↖</button><button class="n" type="button" id="wkNext" aria-label="下一个作品">↘</button></div>
   </div>
   <div class="m-swipe" aria-hidden="true">← SWIPE · 左右滑动切换 →</div>
@@ -944,6 +982,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
 </div>
 <button id="bgm" type="button" aria-pressed="false" aria-label="背景音乐 开/关"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t">BGM OFF</span></button>
 <audio id="bgmA" src="audio/bgm.mp3" loop preload="auto"></audio>
+<audio id="hiA" src="audio/hi.mp3" preload="auto"></audio>
 <script>
 (() => {
 const main = document.getElementById("main");
@@ -1166,7 +1205,16 @@ function startLeave(){
   seq.startK = k;
 }
 
+{ const el = document.getElementById("hdDate"), p = n => String(n).padStart(2, "0");
+  const upd = () => { const d = new Date(); el.textContent = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`; };
+  upd(); setInterval(upd, 60000); }
 let homeHidden = false;
+function sayHi(){   // 跟随 BGM 开关：用户关了声音就不说
+  let off = false; try { off = localStorage.getItem("bgm") === "off"; } catch (e) {}
+  if (off || document.hidden) return;
+  const a = document.getElementById("hiA"); if (!a) return;
+  try { a.currentTime = 0; a.volume = .85; const p = a.play(); p && p.catch(() => {}); } catch (e) {}
+}
 function frame(now){
   requestAnimationFrame(frame);
   const _prev = frame.last; frame.last = now; frame.lastPrev = _prev;
@@ -1175,11 +1223,12 @@ function frame(now){
 
   if (phase === "intro"){
     drawImg(firstImg);
-    if (now - t0 >= INTRO_MS && hi.length && hi.every(Boolean)){ phase = "hello"; helloStart = now; }
+    if (now - t0 >= INTRO_MS && hi.length && hi.every(Boolean)){ phase = "hello"; helloStart = now; frame.hiSaid = false; }
     return;
   }
   if (phase === "hello"){
     const i = Math.floor((now - helloStart) / 1000 * D.fps);
+    if (i >= 19 && !frame.hiSaid){ frame.hiSaid = true; sayHi(); }   // 张嘴前一点点出声（嘴在第 21 帧张开）
     if (i >= hi.length){ phase = "rest"; }
     else { drawImg(hi[i]); return; }
   }
@@ -1341,7 +1390,7 @@ function closeAbout(then){
 document.getElementById("abBack").addEventListener("click", () => closeAbout());
 document.getElementById("abLogo").addEventListener("click", e => { e.preventDefault(); closeAbout(); });
 document.getElementById("abWorks").addEventListener("click", () => closeAbout(() => { setIdx(MENU.findIndex(m => m.en === "WORKS")); openWorks(); }));
-addEventListener("keydown", e => { if (e.key !== "Escape") return; if (lbOpen) closeLB(); else if (worksOpen) closeWorks(); else if (contactOpen) closeContact(); else if (alLbOpen) alLb(false); else if (albumOpen) closeAlbum(); else if (charsOpen) closeChars(); else if (aboutOpen) closeAbout(); });
+addEventListener("keydown", e => { if (e.key !== "Escape") return; if (typeof mailPopOpen === "function" && mailPopOpen()){ abMail(false); abMailBtn.focus(); return; } if (lbOpen) closeLB(); else if (worksOpen) closeWorks(); else if (contactOpen) closeContact(); else if (alLbOpen) alLb(false); else if (albumOpen) closeAlbum(); else if (charsOpen) closeChars(); else if (aboutOpen) closeAbout(); });
 
 /* ===================== CONTACT：转场 + 复制邮箱 ===================== */
 const contact = document.getElementById("contact"), ctMail = document.getElementById("ctMail"), ctCopy = document.getElementById("ctCopy");
@@ -1382,6 +1431,12 @@ function closeContact(then){
 document.getElementById("ctBack").addEventListener("click", () => closeContact());
 document.getElementById("ctLogo").addEventListener("click", e => { e.preventDefault(); closeContact(); });
 // 复制邮箱：浏览器不让复制时，改为选中文字，请访客手动复制
+(() => { const b = document.getElementById("ctWxCopy"), t = document.getElementById("ctWx"); let tm = 0;
+  b.addEventListener("click", async () => { let ok = false;
+    try { await navigator.clipboard.writeText(t.textContent.trim()); ok = true; } catch (e) {}
+    if (!ok){ const r = document.createRange(); r.selectNodeContents(t); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    b.textContent = ok ? "COPIED · 已复制" : "SELECTED · 请按 Ctrl/⌘ + C";
+    clearTimeout(tm); tm = setTimeout(() => { b.textContent = "COPY · 复制"; }, 2400); }); })();
 ctCopy.addEventListener("click", async () => {
   let ok = false;
   try { await navigator.clipboard.writeText(ctMail.textContent.trim()); ok = true; } catch (e) {}
@@ -1398,11 +1453,11 @@ const SPECS = ["DAZ STUDIO 4.24", "GENESIS 9", "NVIDIA IRAY", "24 FPS · ALPHA"]
 // 每个角色：名字、解说文字，以及序列帧的数据（m：帧数 n、每帧脚底高度 bottom、脚的水平位置 cx，单位是 1280×1600 的画布坐标；off：每一帧在 .pack.webp 文件里的字节位置）
 const CH = [
   { id: "yoyo", name: "Yoyo", title: "Float", cn: "漂浮", lead: "近未来，一间安静的研发实验室。深夜，主机的指示灯一盏盏亮起，她第一次被完整唤醒。", body: "Yoyo 是一个仿生类人原型。她身上的白色测试服带有传感层，两侧的半透明镶片让内部结构隐约可见，工程师靠它们记录每一次关节的运动数据。她的手臂上戴着一串叠戴的手镯，是主工程师在出厂前亲手给她戴上的。这串手镯不在任何设计图里，也是她身上唯一不属于测试配置的东西。", steps: [["概述", "本作品是我的第一件角色动画作品，使用 Daz Studio 4.24 制作，角色基于 Genesis 9 人模，使用 NVIDIA Iray 物理渲染器完成渲染。作为首次完整的角色动画实践，我完成了从角色造型、材质设置、关键帧动作到透明背景渲染的全流程。"], ["造型 · 材质", "在 Genesis 9 基础上调整面部与体型，搭配短卷金发。服装为白色高光泽连体短装，用高反射材质表现乳胶般的质感，两侧的肤色镶片单独设置半透明与透光参数，与主体形成对比。手臂的串珠手镯、手环和白色厚底鞋也分别设置了材质与细节。"], ["动作", "通过时间轴关键帧搭建动作序列：静立、抬膝、双臂交叉、回到静立。首尾姿态保持一致，方便循环播放，并调整关键帧插值，让动作有停顿，也有爆发。"], ["灯光 · 输出", "采用 Iray 物理光照，以柔和的主光配合环境光，突出白色高光材质的反射与立体感，同时避免高光过曝。输出时启用 Alpha 通道，渲染为透明背景的逐帧序列，便于后期合成。将逐帧序列合成为最终视频。"]],
-    m: {"n":158,"bottom":[1414,1415,1416,1418,1419,1420,1420,1421,1421,1420,1419,1417,1415,1412,1408,1404,1399,1394,1388,1382,1376,1370,1364,1358,1352,1347,1342,1338,1335,1333,1332,1331,1332,1332,1333,1334,1336,1338,1340,1343,1345,1347,1350,1352,1354,1356,1358,1359,1361,1362,1362,1362,1362,1361,1360,1359,1357,1354,1352,1349,1345,1342,1338,1334,1330,1325,1321,1316,1312,1307,1303,1299,1295,1292,1289,1286,1283,1280,1278,1276,1274,1272,1271,1269,1268,1267,1265,1264,1263,1262,1260,1259,1257,1255,1253,1251,1249,1249,1252,1257,1265,1276,1288,1300,1312,1324,1335,1345,1354,1363,1371,1379,1386,1380,1384,1388,1392,1395,1395,1395,1396,1398,1401,1403,1406,1408,1410,1411,1408,1403,1404,1409,1412,1413,1413,1413,1413,1414,1416,1418,1420,1421,1423,1423,1423,1422,1422,1422,1422,1422,1422,1421,1420,1419,1417,1416,1415,1414],"cx":[678,676,674,672,670,667,665,662,659,655,652,647,643,637,632,625,619,612,604,597,590,583,577,571,565,561,558,557,556,558,560,563,565,568,569,570,569,568,567,566,564,563,562,561,560,559,558,557,556,556,555,555,554,554,553,553,552,552,552,551,551,551,551,550,550,550,549,549,549,549,548,548,548,548,548,549,549,549,550,551,551,552,553,554,554,555,556,557,557,558,558,558,558,558,557,556,556,556,557,560,564,569,576,585,595,605,616,626,637,647,656,665,672,679,684,684,681,676,668,660,651,644,640,640,641,641,641,639,638,636,634,633,633,635,638,642,645,649,653,657,662,666,671,675,679,683,686,689,692,693,694,694,693,691,688,686,683,680],"off":[0,37740,76152,114624,153506,192442,231442,271124,311112,351528,391958,432516,473598,514882,556494,598314,640488,683056,725824,768624,812002,855718,899646,943932,988458,1033258,1078282,1123200,1167910,1212886,1257410,1302240,1346936,1391434,1435968,1480290,1524682,1568992,1613384,1657632,1701730,1745916,1789986,1833694,1877420,1920924,1964394,2007720,2051038,2094230,2137460,2180382,2223032,2265204,2307052,2348758,2389876,2431030,2471690,2512596,2552942,2593072,2633158,2672910,2712352,2751574,2790826,2829730,2868060,2906412,2944388,2981962,3019332,3056378,3092102,3126466,3160436,3194252,3227844,3261260,3294634,3327828,3361216,3394032,3426896,3459616,3492072,3524680,3557162,3589774,3623942,3658336,3692464,3726448,3760302,3794064,3827812,3861380,3894998,3928458,3962330,3996416,4030884,4065332,4100286,4135250,4170440,4206178,4242224,4278586,4315154,4351788,4388476,4425514,4462802,4500372,4538186,4576312,4614432,4653066,4692070,4731114,4770452,4809584,4849258,4888642,4928362,4968064,5007656,5047126,5086814,5126770,5166864,5207222,5247712,5288362,5329292,5370380,5411272,5452562,5493842,5535208,5576554,5617862,5659490,5701226,5742938,5784560,5826388,5867740,5909108,5950256,5991186,6031680,6071230,6110050,6148346,6186550,6224350],"ground":1423} },
+    m: {"n":158,"bottom":[1414,1415,1416,1418,1419,1420,1420,1421,1421,1420,1419,1417,1415,1412,1408,1404,1399,1394,1388,1382,1376,1370,1364,1358,1352,1347,1342,1338,1335,1333,1332,1331,1332,1332,1333,1334,1336,1338,1340,1343,1345,1347,1350,1352,1354,1356,1358,1359,1361,1362,1362,1362,1362,1361,1360,1359,1357,1354,1352,1349,1345,1342,1338,1334,1330,1325,1321,1316,1312,1307,1303,1299,1295,1292,1289,1286,1283,1280,1278,1276,1274,1272,1271,1269,1268,1267,1265,1264,1263,1262,1260,1259,1257,1255,1253,1251,1249,1249,1252,1257,1265,1276,1288,1300,1312,1324,1335,1345,1354,1363,1371,1379,1386,1380,1384,1388,1392,1395,1395,1395,1396,1398,1401,1403,1406,1408,1410,1411,1408,1403,1404,1409,1412,1413,1413,1413,1413,1414,1416,1418,1420,1421,1423,1423,1423,1422,1422,1422,1422,1422,1422,1421,1420,1419,1417,1416,1415,1414],"cx":[678,676,674,672,670,667,665,662,659,655,652,647,643,637,632,625,619,612,604,597,590,583,577,571,565,561,558,557,556,558,560,563,565,568,569,570,569,568,567,566,564,563,562,561,560,559,558,557,556,556,555,555,554,554,553,553,552,552,552,551,551,551,551,550,550,550,549,549,549,549,548,548,548,548,548,549,549,549,550,551,551,552,553,554,554,555,556,557,557,558,558,558,558,558,557,556,556,556,557,560,564,569,576,585,595,605,616,626,637,647,656,665,672,679,684,684,681,676,668,660,651,644,640,640,641,641,641,639,638,636,634,633,633,635,638,642,645,649,653,657,662,666,671,675,679,683,686,689,692,693,694,694,693,691,688,686,683,680],"off":[0,24234,48552,73316,98166,123068,148312,174250,199762,225806,252202,277808,303884,330258,356914,383486,410424,437410,464780,492288,520408,549104,577554,606522,635626,664916,694532,724192,754004,783812,813404,843162,872730,902178,931552,961168,990816,1019996,1049328,1078608,1107984,1137308,1166484,1195374,1224150,1252546,1281262,1309394,1337660,1365808,1393920,1421962,1450122,1477864,1505278,1532444,1559286,1586056,1612692,1639002,1665348,1691396,1717120,1742814,1768264,1793752,1819072,1844458,1869536,1893582,1917824,1942378,1966338,1990084,2013090,2035340,2057220,2078998,2100830,2122352,2143854,2165048,2186604,2207810,2229172,2250842,2271950,2293378,2314406,2335352,2357628,2379642,2401334,2423106,2445134,2466808,2488432,2510034,2531718,2553504,2575754,2597706,2619648,2641772,2664372,2686700,2709298,2731932,2754732,2778118,2801732,2825170,2848470,2872170,2895998,2919996,2943726,2968170,2993050,3017964,3042820,3067840,3093398,3118424,3143972,3169424,3194572,3219942,3245630,3271024,3296212,3321778,3347838,3374286,3400262,3426530,3452988,3479390,3505940,3532518,3559420,3586264,3612740,3639840,3666980,3693886,3720654,3747146,3774036,3800538,3827514,3854320,3880840,3906706,3931892,3956804,3981572,4005914,4029884],"ground":1423} },
   { id: "laura", name: "Laura", title: "Sit", cn: "坐姿", lead: "深夜，演出结束后的后台通道。喧嚣散去，人群离场，只剩下她一个人坐在角落，等一通迟迟没有来的电话。", body: "劳拉（Laura）是一支地下乐队的节奏吉他手，也是乐队里最不爱说话的一个。她习惯用外表武装自己：皮夹克、铆钉、战靴、带着银色挑染的深色卷发，都是她与外界保持距离的方式。但在没人看到的时候，她会不自觉地撩起头发，抬头望向某个方向，那是她思考、等待或想念某个人时的小动作。", steps: [["概述", "本作品使用 Daz Studio 4.24 制作，角色基于 Genesis 9 人模，使用 NVIDIA Iray 物理渲染器完成渲染。"], ["造型 · 材质", "在 Genesis 9 基础上调整面部与体型，搭配黑色波浪发型。服装部分包括皮夹克、短上衣、破洞牛仔裤与系带战靴，并对皮革、织物、金属铆钉与扣件分别设置材质，用 Iray 的反射与粗糙度区分各类材质的质感，让皮夹克有光泽感、牛仔布偏哑光。"], ["动作", "设置坐姿，手部撩发、头部微仰的姿势来传达情绪。动画部分，用 24 FPS，共 100 帧。通过时间轴关键帧让角色在约 6 秒内完成从正面到侧面、背面再回到正面的旋转，首尾姿态一致，便于循环播放。"], ["灯光 · 输出", "采用 Iray 物理光照，以柔和的主光和环境光塑造立体感，兼顾皮夹克的高光和深色牛仔裤的暗部细节。输出时启用 Alpha 通道，渲染为透明背景的逐帧序列，方便后期合成。将逐帧序列合成为最终视频。"]],
-    m: {"n":98,"bottom":[1505,1503,1500,1497,1493,1489,1484,1486,1493,1499,1502,1501,1497,1490,1481,1471,1462,1452,1444,1440,1437,1433,1430,1426,1422,1419,1418,1416,1413,1407,1400,1393,1389,1386,1382,1379,1375,1372,1368,1364,1360,1357,1353,1349,1346,1342,1339,1336,1334,1332,1330,1329,1327,1330,1332,1335,1338,1341,1344,1348,1352,1356,1360,1364,1368,1372,1377,1382,1386,1391,1396,1401,1406,1412,1419,1426,1433,1439,1446,1452,1458,1464,1470,1475,1480,1485,1490,1494,1497,1501,1503,1506,1507,1508,1509,1509,1508,1507],"cx":[690,710,726,740,750,755,758,759,761,765,770,779,790,804,820,837,854,869,882,894,904,912,920,926,932,937,941,944,945,946,946,944,940,935,929,921,911,899,886,871,855,838,820,801,782,762,742,721,700,680,659,638,617,596,576,556,536,516,497,478,460,443,426,410,396,382,371,361,353,346,341,339,337,338,340,344,349,356,364,373,384,396,410,424,440,457,475,492,509,526,541,555,570,585,602,622,643,667],"off":[0,31982,63670,95542,127540,159938,192512,225366,258616,291814,325332,358276,391042,423854,456512,488662,520860,553032,584602,615294,644916,672524,698974,725130,750684,776270,802036,827890,853914,880084,906318,933242,961598,990856,1020092,1049338,1078408,1107810,1137088,1165938,1194386,1222676,1250660,1278288,1305436,1332148,1358506,1384178,1409380,1434266,1458980,1483500,1507660,1531874,1556272,1580432,1605014,1629576,1654154,1679242,1704364,1729996,1755608,1781492,1807630,1833960,1860668,1887364,1914170,1940982,1967652,1994582,2021404,2047542,2072794,2098436,2124224,2150176,2176710,2203642,2231328,2259596,2288226,2317946,2349002,2381250,2413934,2446460,2478830,2511120,2543272,2575486,2607712,2639980,2672290,2705030,2737452,2769778,2801874],"spin":1} },
+    m: {"n":98,"bottom":[1505,1503,1500,1497,1493,1489,1484,1486,1493,1499,1502,1501,1497,1490,1481,1471,1462,1452,1444,1440,1437,1433,1430,1426,1422,1419,1418,1416,1413,1407,1400,1393,1389,1386,1382,1379,1375,1372,1368,1364,1360,1357,1353,1349,1346,1342,1339,1336,1334,1332,1330,1329,1327,1330,1332,1335,1338,1341,1344,1348,1352,1356,1360,1364,1368,1372,1377,1382,1386,1391,1396,1401,1406,1412,1419,1426,1433,1439,1446,1452,1458,1464,1470,1475,1480,1485,1490,1494,1497,1501,1503,1506,1507,1508,1509,1509,1508,1507],"cx":[690,710,726,740,750,755,758,759,761,765,770,779,790,804,820,837,854,869,882,894,904,912,920,926,932,937,941,944,945,946,946,944,940,935,929,921,911,899,886,871,855,838,820,801,782,762,742,721,700,680,659,638,617,596,576,556,536,516,497,478,460,443,426,410,396,382,371,361,353,346,341,339,337,338,340,344,349,356,364,373,384,396,410,424,440,457,475,492,509,526,541,555,570,585,602,622,643,667],"off":[0,22330,44574,67088,89500,112602,135484,158404,181834,205188,228666,251940,275058,298234,321306,344390,367494,390588,413306,435546,456986,477140,496284,515280,533792,552214,570926,589576,608388,627540,646532,665804,686484,707834,729278,750654,771932,793556,815202,836308,857460,878286,898984,919538,939650,959534,978974,997998,1016420,1034702,1052972,1070936,1088878,1106976,1125212,1143422,1161202,1179478,1197942,1216584,1235344,1254434,1273530,1292912,1312350,1331932,1351788,1371622,1391576,1411380,1431182,1451210,1471046,1490142,1508522,1527188,1546056,1564938,1583832,1603486,1623252,1643596,1664104,1685446,1707752,1731018,1754294,1777582,1800364,1823038,1845756,1868800,1891664,1914394,1937242,1960382,1983190,2006496,2029048],"spin":1} },
   { id: "vela", name: "Vela", title: "Superpowers", cn: "超能力", lead: "", body: "薇拉（Vela）是第三代觉醒者里少有的稳定个体。她拥有对共振能量的高精度操控力，能将散逸的能量压缩、导向并瞬间释放。但这种能力一旦失控，会直接冲击使用者的神经系统。为此，她的装备里的每一件都是针对她的体质专门定制的。", gear: [["环形长枪", "枪头的环状结构是“谐振环”，作用是稳定和放大她的能量输出，枪身则是导引通道。枪身上缠绕的金色编绳，是她导师留下的信物，也是她没有被系统完全磨平个性的证明。"], ["战术作战服", "深色基底、银色装甲片，紫色发光纹路是能量导管，能量越活跃，亮度越高。"], ["头戴耳机", "既是通讯设备，也是神经稳定器，用来屏蔽过载信号，保持她的专注。"]], steps: [["概述", "本作品使用 Daz Studio 4.24 制作，角色基于 Genesis 9 人模，使用 NVIDIA Iray 物理渲染器完成渲染。"], ["造型 · 材质", "以 Genesis 9 为基础，调整面部与体型形态，搭配短发、头戴耳机与未来战术服装，并对装甲、织物和金属部件的材质参数做了单独调整，使金属反射、织物质感和发光纹路各自有区分。"], ["动作", "通过 Daz 时间轴为角色设置关键帧，控制全身骨骼的姿态过渡，并调整关键帧插值，使动作自然、衔接平滑，同时同步处理手持长枪的位置与角度，保证转身时武器与手部始终稳定贴合。"], ["灯光 · 输出", "采用 Iray 的物理光照，以柔和的主光配合环境光建立角色的立体感，突出金属与发光材质的质感。输出时启用 Alpha 通道，渲染为带透明背景的逐帧序列，便于后期合成。将逐帧序列合成为最终视频。"]],
-    m: {"n":117,"bottom":[1447,1446,1444,1443,1442,1441,1440,1438,1437,1435,1431,1430,1429,1428,1427,1426,1425,1424,1423,1422,1421,1420,1421,1421,1422,1423,1424,1425,1426,1426,1427,1428,1428,1429,1429,1430,1430,1430,1430,1430,1430,1430,1431,1431,1431,1431,1431,1431,1431,1431,1431,1430,1430,1430,1430,1430,1430,1431,1431,1432,1432,1432,1432,1432,1432,1432,1432,1431,1431,1430,1430,1429,1428,1427,1426,1425,1424,1423,1422,1421,1420,1418,1417,1416,1416,1415,1414,1414,1414,1414,1413,1413,1413,1413,1415,1417,1419,1422,1425,1428,1430,1433,1435,1437,1439,1440,1441,1442,1442,1442,1442,1441,1441,1440,1440,1439,1440],"cx":[574,573,573,573,578,582,588,593,600,606,612,618,624,629,634,639,645,650,656,662,668,674,681,688,695,702,709,717,724,731,739,746,753,760,768,775,782,789,796,801,806,809,811,813,813,813,813,813,813,814,814,815,815,815,814,812,810,806,801,796,790,784,777,771,763,756,748,740,732,724,715,707,698,690,682,674,666,659,652,645,639,633,628,623,619,615,612,609,606,604,603,601,601,600,600,600,601,601,601,602,601,600,599,597,595,593,591,589,588,587,586,585,584,584,580,577,575],"off":[0,36936,76060,116664,158642,201596,245298,290014,336912,384370,432612,480412,528828,577776,627340,677350,728544,780086,831964,884550,937916,991716,1045778,1099504,1153016,1205686,1257134,1306040,1357246,1409408,1461376,1513630,1565808,1617048,1667854,1717774,1765666,1812544,1856470,1899678,1941584,1980676,2019896,2059140,2098446,2137480,2176602,2215770,2255306,2294544,2333790,2372956,2412256,2451288,2490220,2529176,2568124,2607184,2646862,2687276,2728734,2770886,2813688,2856610,2900364,2944238,2988296,3032750,3077500,3122192,3167344,3212510,3258088,3303998,3350116,3396250,3443084,3490170,3537274,3584680,3632428,3680504,3728604,3776484,3824456,3872510,3920280,3967862,4015260,4062440,4109198,4155738,4201954,4248010,4294238,4340960,4388380,4435940,4483632,4530276,4575436,4621444,4667360,4712664,4757020,4800808,4844282,4887276,4930382,4972462,5014554,5056898,5098704,5139884,5180128,5219626,5257952,5295632],"shadowR":1.7} }
+    m: {"n":117,"bottom":[1447,1446,1444,1443,1442,1441,1440,1438,1437,1435,1431,1430,1429,1428,1427,1426,1425,1424,1423,1422,1421,1420,1421,1421,1422,1423,1424,1425,1426,1426,1427,1428,1428,1429,1429,1430,1430,1430,1430,1430,1430,1430,1431,1431,1431,1431,1431,1431,1431,1431,1431,1430,1430,1430,1430,1430,1430,1431,1431,1432,1432,1432,1432,1432,1432,1432,1432,1431,1431,1430,1430,1429,1428,1427,1426,1425,1424,1423,1422,1421,1420,1418,1417,1416,1416,1415,1414,1414,1414,1414,1413,1413,1413,1413,1415,1417,1419,1422,1425,1428,1430,1433,1435,1437,1439,1440,1441,1442,1442,1442,1442,1441,1441,1440,1440,1439,1440],"cx":[574,573,573,573,578,582,588,593,600,606,612,618,624,629,634,639,645,650,656,662,668,674,681,688,695,702,709,717,724,731,739,746,753,760,768,775,782,789,796,801,806,809,811,813,813,813,813,813,813,814,814,815,815,815,814,812,810,806,801,796,790,784,777,771,763,756,748,740,732,724,715,707,698,690,682,674,666,659,652,645,639,633,628,623,619,615,612,609,606,604,603,601,601,600,600,600,601,601,601,602,601,600,599,597,595,593,591,589,588,587,586,585,584,584,580,577,575],"off":[0,27746,57324,87926,119702,152440,185396,219064,254250,290004,326354,362322,396888,434010,471194,508748,547110,585532,624518,663868,703710,744138,784142,824354,864240,904002,942776,979742,1018206,1056946,1096094,1134836,1173874,1212134,1250210,1287924,1324068,1359082,1392284,1424614,1455618,1485170,1514554,1544146,1573592,1603092,1632510,1662154,1691896,1721302,1750862,1780158,1809676,1838826,1868120,1897336,1926790,1956392,1986022,2016422,2047308,2078788,2110854,2143030,2175406,2208222,2241418,2274874,2308462,2342148,2376124,2410202,2444270,2478986,2513694,2548558,2583594,2618780,2654642,2690416,2726524,2762870,2799128,2835194,2871010,2906520,2942124,2977874,3013310,3048654,3083890,3118908,3153514,3188054,3222642,3257578,3293114,3328984,3364404,3399544,3433648,3468310,3502918,3537130,3570662,3603876,3636790,3669704,3702308,3732644,3764496,3796636,3828360,3859576,3890098,3920078,3949362,3977710],"shadowR":1.7} }
 ];
 // 所有角色共用同一张画布规格和同一个地面中心：光盘圆心 (640,1420)，盘面椭圆半径 470×127
 const LW = 1280, CD = { cx: 640, cy: 1420, rx: 470, ry: 127 };
@@ -1726,12 +1781,31 @@ addEventListener("keydown", e => { if (!albumOpen || alLbOpen || alBusy) return;
   if (e.key === "ArrowRight"){ alGo(al.target + 1); e.preventDefault(); }
   else if (e.key === "ArrowLeft"){ alGo(al.target - 1); e.preventDefault(); } });
 
+/* ===================== ABOUT：邮箱图标 → 弹出地址和"复制"按钮（不再直接跳去发邮件） ===================== */
+const abMailBtn = document.getElementById("abMailBtn"), abMailPop = document.getElementById("abMailPop"), abMailCopy = document.getElementById("abMailCopy");
+let abMailT = 0;
+const mailPopOpen = () => !abMailPop.hidden;
+function abMail(open){
+  abMailPop.hidden = !open; abMailBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) abMailCopy.focus({ preventScroll: true });
+}
+abMailBtn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); abMail(!mailPopOpen()); });
+abMailPop.addEventListener("click", e => e.stopPropagation());
+document.addEventListener("click", () => { if (mailPopOpen()) abMail(false); });
+abMailCopy.addEventListener("click", async () => {
+  const addr = document.getElementById("abMailAddr").textContent.trim(); let ok = false;
+  try { await navigator.clipboard.writeText(addr); ok = true; } catch (e) {}
+  if (!ok){ const r = document.createRange(); r.selectNodeContents(document.getElementById("abMailAddr")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  abMailCopy.textContent = ok ? "已复制 · COPIED" : "已选中 · 请按 Ctrl/⌘ + C";
+  clearTimeout(abMailT); abMailT = setTimeout(() => { abMailCopy.textContent = "复制 · COPY"; }, 2400);
+});
 /* ===================== WORKS：视频环 + 石头 + 放大 ===================== */
 const works = document.getElementById("works"), ring = document.getElementById("wkRing"), ringIn = document.getElementById("wkRingIn");
 const WORKS = [
-  { t: "SCENE 01", n: "Starship", cn: "飞船",     v: "works/v1.mp4", p: "works/p1.jpg" },
-  { t: "SCENE 02", n: "Night City", cn: "城市夜景", v: "works/v2.mp4", p: "works/p2.jpg" },
-  { t: "SCENE 03", n: "Beach Stones", cn: "海滩石头", v: "works/v3.mp4", p: "works/p3.jpg" },
+  { t: "SCENE 01", n: "Galaxy Station", cn: "银河空间站", s: "DAZ + UE 5.8 · 角色与场景", v: "works/v4.mp4", p: "works/p4.jpg" },
+  { t: "SCENE 02", n: "Starship", cn: "飞船",     s: "UNREAL ENGINE · 场景", v: "works/v1.mp4", p: "works/p1.jpg" },
+  { t: "SCENE 03", n: "Night City", cn: "城市夜景", s: "UNREAL ENGINE · 场景", v: "works/v2.mp4", p: "works/p2.jpg" },
+  { t: "SCENE 04", n: "Beach Stones", cn: "海滩石头", s: "UNREAL ENGINE · 场景", v: "works/v3.mp4", p: "works/p3.jpg" },
 ];
 const NW = WORKS.length, STEP = 64;
 let TILT = 24;
@@ -1904,7 +1978,7 @@ function wkTick(now){
   const act = wkActive(), cur = WORKS[act];
   if (wk.playing !== act && Math.abs(wk.pv) < .02){ wk.playing = act; playOnly(act); }
   $id("wkTitle").style.transform = `translate(${(wk.smx * -30).toFixed(1)}px,${(wk.smy * -20).toFixed(1)}px) skewX(${(-wk.pv * 10).toFixed(2)}deg)`;
-  if ($id("wkTitle").textContent !== cur.t){ $id("wkTitle").textContent = cur.t; $id("wkName").innerHTML = `${cur.n}<small>${cur.cn}</small> <small>· DAZ · IRAY · 2026</small>`; $id("wkNum").textContent = String(act + 1).padStart(2, "0"); }
+  if ($id("wkTitle").dataset.k !== cur.t){ $id("wkTitle").dataset.k = cur.t; $id("wkTitle").innerHTML = `<span class="wk-no">${cur.t}</span><span class="wk-nm">${cur.n}</span>`; $id("wkName").innerHTML = `${cur.cn}<small>${cur.s}</small>`; $id("wkNum").textContent = String(act + 1).padStart(2, "0"); }
   drawStone(now, dt);
   wk.raf = requestAnimationFrame(wkTick);
 }
@@ -2106,8 +2180,8 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
    切回简体时把原文放回去。之后页面上新出现的文字（比如切换角色时的解说）也会自动转换。 */
 (() => {
   const WORDS = { "卷发": "捲髮", "金发": "金髮", "短发": "短髮", "撩发": "撩髮", "头发": "頭髮", "发型": "髮型", "联系": "聯繫", "系带": "繫帶", "制作": "製作", "复制": "複製", "定制": "定製" };
-  const S = "册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
-  const T = "冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
+  const S = "软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
+  const T = "軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
   const MAP = new Map(); [...S].forEach((c, i) => MAP.set(c, [...T][i]));
   const WRE = new RegExp(Object.keys(WORDS).join("|"), "g"), CJK = /[一-鿿]/;
   const toT = x => x.replace(WRE, m => WORDS[m]).replace(/[一-鿿]/g, c => MAP.get(c) || c);
@@ -2255,6 +2329,16 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
   async function pool(list, n, each){
     const q = list.slice(); await Promise.all(Array.from({ length: n }, async () => { while (q.length) await each(q.shift()); }));
   }
+  const retP = (async () => {   // 回头动画：和打招呼一起先下（以前排在最后，导致进首页后很久都不跟随鼠标）
+    const R = {}, Bg = {};
+    await Promise.all(["mid", "up", "low"].map(async z => {
+      const list = Array.from({ length: D.ret.n }, (_, i) => `ret/${z}${String(i).padStart(2, "0")}.avif`);
+      R[z] = new Array(D.ret.n).fill(null);
+      await pool(list.map((s, i) => [s, i]), 2, async ([s, i]) => { R[z][i] = await loadImg(s); });
+      Bg[z] = (await Promise.all((D.ret.bridge?.[z] || []).map(j => loadImg(`ret/c${j}.avif`)))).filter(Boolean);
+    }));
+    return { R, Bg };
+  })();
   hi = new Array(D.hi).fill(null);
   if (reduce){ hi[D.hi - 1] = await loadImg(hiSrc[D.hi - 1]); hi = hi.map(x => x || hi[D.hi - 1]); }
   else await pool(hiSrc.map((s, i) => [s, i]), 6, async ([s, i]) => { hi[i] = await loadImg(s); window.__gateTick(); });
@@ -2263,20 +2347,13 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
   look = new Array(D.look).fill(null);
   await pool(lookSrc.map((s, i) => [s, i]), 6, async ([s, i]) => { look[i] = await loadImg(s); window.__gateTick(); });
   look = look.map((x, i) => x || look.find(Boolean));
-  lookReady = true;
+  { const { R, Bg } = await retP;
+    for (const z of ["mid", "up", "low"]){ ret[z] = R[z].map(x => x || front()); bridge[z] = Bg[z]; }
+    lookReady = true; retReady = true; }
   // 等 Yoyo 下完（最多再等 40 秒，实在太慢就先放行）；另外两个角色放行后在后台接着下
   await Promise.race([yoyoPack, new Promise(r => setTimeout(r, 40000))]); charsReady = true;
   ttPack("laura").then(() => ttPack("vela")).then(() => alPreload());
 
-
-  for (const z of ["mid", "up", "low"]){
-    const list = Array.from({ length: D.ret.n }, (_, i) => `ret/${z}${String(i).padStart(2, "0")}.avif`);
-    ret[z] = new Array(D.ret.n).fill(null);
-    await pool(list.map((s, i) => [s, i]), 6, async ([s, i]) => { ret[z][i] = await loadImg(s); });
-    ret[z] = ret[z].map(x => x || front());
-    bridge[z] = (await Promise.all((D.ret.bridge?.[z] || []).map(j => loadImg(`ret/c${j}.avif`)))).filter(Boolean);
-  }
-  retReady = true;
 })();
 })();
 </script>
