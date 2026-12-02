@@ -253,6 +253,20 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
 #lbBox{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;border-radius:6px;overflow:hidden;background:#111216;box-shadow:0 50px 120px rgba(17,18,22,.35)}
 #lbv,#lbPic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #lbPic{transition:opacity .25s;pointer-events:none}
+.lb-desc{position:absolute;left:50%;transform:translateX(-50%);margin:0;text-align:center;color:var(--ink);opacity:0;z-index:2}
+.lb-desc .cn{display:block;font-family:var(--cjk);font-size:13px;line-height:1.6}
+.lb-desc .en{display:block;font-size:12px;line-height:1.5;color:var(--ink-3);margin-top:2px}
+.wk-prog{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;align-items:flex-end;cursor:pointer;z-index:3;touch-action:none}
+.wk-prog i{position:relative;display:block;width:100%;height:3px;background:rgba(255,255,255,.28);transition:height .18s}
+.wk-prog i b{position:absolute;left:0;top:0;bottom:0;width:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.wk-prog:hover i,.wk-prog.drag i{height:7px}
+.lb-prog{position:absolute;display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-2);opacity:0;z-index:2}
+.lb-prog .trk{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none;outline:none}
+.lb-prog .trk::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:rgba(17,18,22,.15);transition:height .18s,margin .18s}
+.lb-prog .trk i{position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px;width:100%;border-radius:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.lb-prog .trk b{position:absolute;top:50%;left:0;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 2px 8px rgba(17,18,22,.25);transform:scale(.0);transition:transform .18s}
+.lb-prog .trk:hover b,.lb-prog .trk.drag b,.lb-prog .trk:focus-visible b{transform:scale(1)}
+.lb-prog .tm{min-width:34px;text-align:center}
 .lb-bar{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--ink);opacity:0;white-space:nowrap}
 .lb-bar .t{font-family:var(--display);font-size:15px;letter-spacing:0}
 .lb-bar .t small{font-family:var(--cjk);color:var(--ink-3);font-size:12px;margin-left:8px}
@@ -310,6 +324,8 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
 .ct-info a:hover,.ct-info a:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
 .ct-info .ar{display:inline-block;margin-left:6px;transition:transform .4s cubic-bezier(.16,1,.3,1)}
 .ct-info a:hover .ar,.ct-info a:focus-visible .ar{transform:translate(2px,-2px)}
+.cv-dl{display:inline-flex;align-items:center;text-decoration:none;padding:9px 14px;font-size:10px;white-space:nowrap}
+.ct-info .cv-dl{margin-left:14px}
 .ct-copy{display:flex;margin:8px 0 0 auto;padding:6px 10px;font-size:9px}
 .back .rows .em{font-style:normal;letter-spacing:.04em}
 @media (min-width:761px){
@@ -857,9 +873,10 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
       <div class="ab-row"><dt>NAME<small>姓名</small></dt><dd>Wen<small>胡镜文</small></dd></div>
       <div class="ab-row"><dt>ROLE<small>职业</small></dt><dd>Digital Artist<small>数字艺术家</small></dd></div>
       <div class="ab-row"><dt>SOFTWARE<small>软件</small></dt><dd class="tools"><span class="tl" tabindex="0" title="Blender"><img src="icons/tools/blender.png" alt="Blender" style="height:22px"><span class="tip" aria-hidden="true">BLENDER</span></span><span class="tl" tabindex="0" title="Unreal Engine"><img src="icons/tools/ue.png" alt="Unreal Engine" style="height:34px"><span class="tip" aria-hidden="true">UNREAL ENGINE</span></span><span class="tl" tabindex="0" title="Daz 3D"><img src="icons/tools/daz.png" alt="Daz 3D" style="height:34px"><span class="tip" aria-hidden="true">DAZ 3D</span></span><span class="tl" tabindex="0" title="Premiere Pro"><img src="icons/tools/pr.png" alt="Premiere Pro" style="height:28px"><span class="tip" aria-hidden="true">PREMIERE PRO</span></span><span class="tl" tabindex="0" title="After Effects"><img src="icons/tools/ae.png" alt="After Effects" style="height:28px"><span class="tip" aria-hidden="true">AFTER EFFECTS</span></span><span class="tl" tabindex="0" title="Photoshop"><img src="icons/tools/ps.png" alt="Photoshop" style="height:28px"><span class="tip" aria-hidden="true">PHOTOSHOP</span></span></dd></div>
-      <div class="ab-row"><dt>SOCIAL<small>社交</small></dt><dd class="sx"><div class="mail-pop" id="abMailPop" role="dialog" aria-label="邮箱" hidden><span class="k">EMAIL · 邮箱</span><span class="addr" id="abMailAddr">mygmailwew137@gmail.com</span><button type="button" class="ab-back" id="abMailCopy">复制 · COPY</button></div><a href="#" id="abMailBtn" role="button" aria-label="Email" title="Email" aria-expanded="false" aria-controls="abMailPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.3" y="4.3" width="19.4" height="15.4" rx="4"/><path d="M6.5 9l5.5 4 5.5-4"/></svg><span class="tip" aria-hidden="true">EMAIL</span></a><a href="https://www.artstation.com/ella0514_2002" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation"><i class="ico" style="--m:url(icons/artstation.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">ARTSTATION</span></a><a href="https://www.linkedin.com/in/jingwen-hu-007972449/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="ico" style="--m:url(icons/linkedin.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">LINKEDIN</span></a><a href="https://www.instagram.com/wenowo_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="ico" style="--m:url(icons/instagram.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">INSTAGRAM</span></a></dd></div>
+      <div class="ab-row"><dt>SOCIAL<small>社交</small></dt><dd class="sx"><div class="mail-pop" id="abMailPop" role="dialog" aria-label="邮箱" hidden><span class="k">EMAIL · 邮箱</span><span class="addr" id="abMailAddr">mygmailwew137@gmail.com</span><button type="button" class="ab-back" id="abMailCopy">复制 · COPY</button></div><a href="#" id="abMailBtn" role="button" aria-label="Email" title="Email" aria-expanded="false" aria-controls="abMailPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.3" y="4.3" width="19.4" height="15.4" rx="4"/><path d="M6.5 9l5.5 4 5.5-4"/></svg><span class="tip" aria-hidden="true">EMAIL</span></a><a href="https://www.artstation.com/ella0514_2002" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation"><i class="ico" style="--m:url(icons/artstation.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">ARTSTATION</span></a><a href="https://www.linkedin.com/in/jingwen-hu-265907453/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="ico" style="--m:url(icons/linkedin.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">LINKEDIN</span></a><a href="https://www.instagram.com/wenowo_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="ico" style="--m:url(icons/instagram.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">INSTAGRAM</span></a></dd></div>
+      <div class="ab-row"><dt>RESUME<small>简历</small></dt><dd><a class="ab-back cv-dl" href="resume/Jingwen_Hu_3D_Artist_Resume.pdf" download="Jingwen_Hu_3D_Artist_Resume.pdf" target="_blank" rel="noopener">↓ DOWNLOAD PDF · 下载简历</a></dd></div>
     </dl>
-    <p class="ab-bio"><span class="cn">我是镜文（Wen），一名数字艺术家，用 Daz3D、Blender 和 Unreal Engine 把脑海里的奇幻画面做成看得见的作品，擅长数字人物与场景氛围。我也会借助 Claude、Codex 等 AI 工具完成网页和技术环节。希望有机会和你合作角色、场景和视觉方向的项目。</span><span class="en">I'm Jingwen (Wen), a digital artist who turns imagined worlds into finished visuals with Daz3D, Blender, and Unreal Engine. I focus on digital humans and atmospheric scenes, and I use AI tools like Claude and Codex for the web and technical side of my work. I'd love to collaborate on character, environment, or visual projects.</span></p>
+    <p class="ab-bio"><span class="cn">我是胡镜文，一名坐标深圳的 3D 美术，毕业于广州大学数字媒体艺术专业。<br>我用 Unreal Engine 5 和 Blender 制作实时 3D 场景与视频，从场景搭建、灯光到镜头动画和渲染都能独立完成。我还与同学合作开发了毕业设计《闭环之子》（Child of the Loop），一款以中国古代为背景的 2.5D 叙事游戏，视频中展示的部分均由我完成。<br>我热爱游戏和写实的 3D 画面，也一直在探索新的美术风格和工具，去构建让人沉浸的世界。</span><span class="en">I'm Jingwen Hu, a 3D artist based in Shenzhen, with a degree in Digital Media Arts from Guangzhou University.<br>I create real-time 3D environments and videos in Unreal Engine 5 and Blender, covering everything from scene building and lighting to camera animation and rendering. I also co-developed my graduation project Child of the Loop, a 2.5D narrative game set in ancient China; everything shown in its video is my own work.<br>I love games and realistic 3D visuals, and I'm always exploring new art styles and tools to build immersive worlds.</span></p>
     <button class="ab-works" type="button" id="abWorks">See my works <small>查看作品</small> <span aria-hidden="true">→</span></button>
   </div>
 </section>
@@ -878,8 +895,9 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
       <div class="ab-row"><dt>EMAIL<small>邮箱</small></dt><dd><a id="ctMail" href="mailto:mygmailwew137@gmail.com">mygmailwew137@gmail.com</a><button class="ab-back ct-copy" id="ctCopy" type="button">COPY · 复制</button></dd></div>
       <div class="ab-row"><dt>WECHAT<small>微信</small></dt><dd><span class="ct-handle" id="ctWx">h13798212265</span><button class="ab-back ct-copy" id="ctWxCopy" type="button">COPY · 复制</button></dd></div>
       <div class="ab-row"><dt>ARTSTATION<small>作品平台</small></dt><dd><span class="ct-handle">ella0514_2002</span><span class="sx"><a href="https://www.artstation.com/ella0514_2002" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation"><i class="ico" style="--m:url(icons/artstation.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">ARTSTATION</span></a></span></dd></div>
-      <div class="ab-row"><dt>LINKEDIN<small>职业主页</small></dt><dd><span class="ct-handle">jingwen-hu</span><span class="sx"><a href="https://www.linkedin.com/in/jingwen-hu-007972449/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="ico" style="--m:url(icons/linkedin.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">LINKEDIN</span></a></span></dd></div>
+      <div class="ab-row"><dt>LINKEDIN<small>职业主页</small></dt><dd><span class="ct-handle">jingwen-hu</span><span class="sx"><a href="https://www.linkedin.com/in/jingwen-hu-265907453/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="ico" style="--m:url(icons/linkedin.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">LINKEDIN</span></a></span></dd></div>
       <div class="ab-row"><dt>INSTAGRAM<small>日常</small></dt><dd><span class="ct-handle">@wenowo_</span><span class="sx"><a href="https://www.instagram.com/wenowo_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="ico" style="--m:url(icons/instagram.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">INSTAGRAM</span></a></span></dd></div>
+      <div class="ab-row"><dt>RESUME<small>简历</small></dt><dd><span class="ct-handle">PDF · 1 PAGE</span><a class="ab-back cv-dl" href="resume/Jingwen_Hu_3D_Artist_Resume.pdf" download="Jingwen_Hu_3D_Artist_Resume.pdf" target="_blank" rel="noopener">↓ DOWNLOAD PDF · 下载简历</a></dd></div>
     </dl>
   </div>
 </section>
@@ -938,14 +956,14 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
   <div class="wk-persp"><div class="wk-ringin" id="wkRingIn"><div class="wk-ring" id="wkRing"></div></div></div>
 
   <h2 class="wk-title fd" id="wkTitle"><span class="wk-no">SCENE 01</span><span class="wk-nm">Galaxy Station</span></h2>
-  <div class="wk-meta fd"><span>(02) — WORKS · 作品 / UNREAL ENGINE · DAZ</span><span>4 PROJECTS · 2026</span></div>
+  <div class="wk-meta fd"><span>(02) — WORKS · 作品 / UNREAL ENGINE · DAZ</span><span>5 PROJECTS · 2024–2026</span></div>
   <div class="wk-now fd">
     <span class="np"><span class="dot pulse"></span>NOW PLAYING</span>
     <span class="nm" id="wkName"></span>
     <button class="wk-cta" type="button" id="wkView"><span>View project · 放大观看</span><span class="ar" aria-hidden="true">→</span></button>
   </div>
   <div class="wk-side fd">
-    <div class="wk-num"><b><span id="wkNum" style="font-size:inherit;color:inherit">01</span><span> / 04</span></b><small>滚动切换 · SCROLL</small></div>
+    <div class="wk-num"><b><span id="wkNum" style="font-size:inherit;color:inherit">01</span><span> / 05</span></b><small>滚动切换 · SCROLL</small></div>
     <div class="wk-arrows"><button class="p" type="button" id="wkPrev" aria-label="上一个作品">↖</button><button class="n" type="button" id="wkNext" aria-label="下一个作品">↘</button></div>
   </div>
   <div class="m-swipe" aria-hidden="true">← SWIPE · 左右滑动切换 →</div>
@@ -958,6 +976,8 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
 <div id="lb" role="dialog" aria-modal="true" aria-label="作品视频" aria-hidden="true">
   <div class="frost" id="lbFrost"><canvas id="lbSnap"></canvas><div class="tint"></div></div>
   <div id="lbBox"><video id="lbv" playsinline loop preload="auto"></video><img id="lbPic" alt=""></div>
+  <p class="lb-desc" id="lbDesc" hidden><span class="cn" id="lbDescCn"></span><span class="en" id="lbDescEn" lang="en"></span></p>
+  <div class="lb-prog" id="lbProg"><span class="tm" id="lbCur">0:00</span><div class="trk" id="lbTrk" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="lbFill"></i><b id="lbKnob"></b></div><span class="tm" id="lbDur">0:00</span></div>
   <div class="lb-bar" id="lbBar">
     <span class="t" id="lbTitle"></span>
     <button type="button" id="lbSound">SOUND OFF · 声音关</button>
@@ -1806,6 +1826,9 @@ const WORKS = [
   { t: "SCENE 02", n: "Starship", cn: "飞船",     s: "UNREAL ENGINE · 场景", v: "works/v1.mp4", p: "works/p1.jpg" },
   { t: "SCENE 03", n: "Night City", cn: "城市夜景", s: "UNREAL ENGINE · 场景", v: "works/v2.mp4", p: "works/p2.jpg" },
   { t: "SCENE 04", n: "Beach Stones", cn: "海滩石头", s: "UNREAL ENGINE · 场景", v: "works/v3.mp4", p: "works/p3.jpg" },
+  { t: "GAME · 2024", n: "Child of the Loop", cn: "闭环之子", s: "UE 5 · 毕业设计 · 双人合作", v: "works/v5.mp4", p: "works/p5.jpg",
+    d: "2024 年毕业设计，与另一位同学合作完成的 UE5 游戏：在中国古代的衙门里查案。视频中展示的全部是我负责制作的部分。",
+    de: "2024 graduation project, a two-person UE5 game: solving a case in an ancient Chinese yamen. Everything shown in this video is my part." },
 ];
 const NW = WORKS.length, STEP = 64;
 let TILT = 24;
@@ -1817,13 +1840,21 @@ const panels = WORKS.map((w, i) => {
   const v = document.createElement("video"); v.poster = w.p; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
   const sh = document.createElement("div"); sh.className = "sheen";
   const lb = document.createElement("span"); lb.className = "lbl"; lb.textContent = w.t;
-  b.append(v, sh, lb); ring.append(b);
+  const pg = document.createElement("span"); pg.className = "wk-prog"; pg.setAttribute("aria-hidden", "true"); pg.innerHTML = "<i><b></b></i>";
+  b.append(v, sh, lb, pg); ring.append(b);
+  { const seek = e => { const r = pg.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (v.duration) v.currentTime = u * v.duration; };
+    pg.addEventListener("pointerdown", e => { e.stopPropagation(); e.preventDefault(); pg.setPointerCapture(e.pointerId); pg.classList.add("drag"); seek(e); });
+    pg.addEventListener("pointermove", e => { if (pg.classList.contains("drag")) seek(e); });
+    const up = e => { if (!pg.classList.contains("drag")) return; pg.classList.remove("drag"); wkSwipeAt = Date.now(); };
+    pg.addEventListener("pointerup", up); pg.addEventListener("pointercancel", up);
+    pg.addEventListener("click", e => { e.stopPropagation(); e.preventDefault(); }); }
   b.addEventListener("click", () => { if (Date.now() - wkSwipeAt < 400) return; openLB(i); });
-  return { el: b, v, k: {} };
+  return { el: b, v, k: {}, kf: {}, fill: pg.querySelector("b") };
 });
 /* 清晰度：1080p 原尺寸。能硬件解码 AV1 的电脑用 AV1（同体积更清楚），其余用 H.264，保证不卡 */
 let useAV1 = false;
-const vsrc = i => useAV1 ? WORKS[i].v.replace(".mp4", ".av1.mp4") : WORKS[i].v;
+const VBLOB = [];   // 进入页预先下载好的视频（内存里的文件地址），有就直接用
+const vsrc = i => VBLOB[i] || (useAV1 ? WORKS[i].v.replace(".mp4", ".av1.mp4") : WORKS[i].v);
 const codecReady = (async () => {
   try {
     if (!navigator.mediaCapabilities) return;
@@ -1979,6 +2010,7 @@ function wkTick(now){
   if (wk.playing !== act && Math.abs(wk.pv) < .02){ wk.playing = act; playOnly(act); }
   $id("wkTitle").style.transform = `translate(${(wk.smx * -30).toFixed(1)}px,${(wk.smy * -20).toFixed(1)}px) skewX(${(-wk.pv * 10).toFixed(2)}deg)`;
   if ($id("wkTitle").dataset.k !== cur.t){ $id("wkTitle").dataset.k = cur.t; $id("wkTitle").innerHTML = `<span class="wk-no">${cur.t}</span><span class="wk-nm">${cur.n}</span>`; $id("wkName").innerHTML = `${cur.cn}<small>${cur.s}</small>`; $id("wkNum").textContent = String(act + 1).padStart(2, "0"); }
+  panels.forEach(p => { const d = p.v.duration; setS({ el: p.fill, k: p.kf }, "transform", `scaleX(${d ? (p.v.currentTime / d).toFixed(4) : 0})`); });
   drawStone(now, dt);
   wk.raf = requestAnimationFrame(wkTick);
 }
@@ -2061,6 +2093,29 @@ function fromPanel(i, T){
   const s = w / T.w, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   return `translate(${cx - T.x - T.w * s / 2}px, ${cy - T.y - T.h * s / 2}px) rotate(${(TILT * .65).toFixed(1)}deg) scale(${s.toFixed(4)})`;
 }
+const fmtT = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+function lbPlace(T){
+  const pr = $id("lbProg"); Object.assign(pr.style, { left: T.x + "px", top: (T.y + T.h + 8) + "px", width: T.w + "px" });
+  lbBar.style.top = (T.y + T.h + 42) + "px";
+}
+let lbDrag = false;
+function lbProgTick(){
+  if (!lbOpen) return;
+  const d = lbv.duration || 0, u = d ? lbv.currentTime / d : 0;
+  $id("lbFill").style.transform = `scaleX(${u.toFixed(4)})`; $id("lbKnob").style.left = (u * 100).toFixed(3) + "%";
+  $id("lbCur").textContent = fmtT(lbv.currentTime); $id("lbDur").textContent = fmtT(d);
+  $id("lbTrk").setAttribute("aria-valuenow", Math.round(u * 100));
+  requestAnimationFrame(lbProgTick);
+}
+(() => { const trk = $id("lbTrk");
+  const seek = e => { const r = trk.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (lbv.duration) lbv.currentTime = u * lbv.duration; };
+  trk.addEventListener("pointerdown", e => { e.preventDefault(); trk.setPointerCapture(e.pointerId); trk.classList.add("drag"); lbDrag = true; seek(e); });
+  trk.addEventListener("pointermove", e => { if (lbDrag) seek(e); });
+  const up = () => { lbDrag = false; trk.classList.remove("drag"); };
+  trk.addEventListener("pointerup", up); trk.addEventListener("pointercancel", up);
+  trk.addEventListener("keydown", e => { if (!lbv.duration) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); e.stopPropagation(); lbv.currentTime = Math.max(0, Math.min(lbv.duration, lbv.currentTime + (e.key === "ArrowRight" ? 5 : -5))); } });
+})();
 function openLB(i){
   if (lbOpen) return;
   if (wkActive() !== i){ wk.target += ((i - wkActive() + NW + 1) % NW) - 1; }
@@ -2071,11 +2126,14 @@ function openLB(i){
   lbPic.style.transition = "none"; lbPic.style.opacity = 1; lbPic.src = snap; void lbPic.offsetWidth; lbPic.style.transition = "";
   lbv.src = vsrc(i); lbv.muted = true; $id("lbSound").textContent = "SOUND OFF · 声音关";
   Object.assign(lbBox.style, { width: T.w + "px", height: T.h + "px", left: T.x + "px", top: T.y + "px" });
-  lbBar.style.top = (T.y + T.h + 22) + "px";
+  lbPlace(T);
   $id("lbTitle").innerHTML = `${w.n}<small>${w.cn} · ${w.t}</small>`;
+  const lbDesc = $id("lbDesc"); lbDesc.hidden = !w.d;
+  if (w.d){ $id("lbDescCn").textContent = w.d; $id("lbDescEn").textContent = w.de || ""; lbDesc.style.width = Math.min(T.w, 760) + "px"; lbDesc.style.bottom = (innerHeight - T.y + 14) + "px"; }
   try { lbv.currentTime = src.currentTime || 0; } catch (e) {}
   const pr = lbv.play(); pr && pr.catch(() => {});
   snapBackdrop(i);
+  requestAnimationFrame(lbProgTick);
   panels.forEach(p => p.v.pause());
   lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
   const D0 = reduce ? 0 : 1;
@@ -2084,6 +2142,8 @@ function openLB(i){
     lbBox.animate([{ transform: fromPanel(i, T), borderRadius: "4px" }, { transform: "none", borderRadius: "6px" }], { duration: 820 * D0, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" }),
     lbFrost.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600 * D0, fill: "both" }),
     lbBar.animate([{ opacity: 0, transform: "translate(-50%,8px)" }, { opacity: 1, transform: "translate(-50%,0)" }], { duration: 500 * D0, delay: 450 * D0, fill: "both" }),
+    $id("lbDesc").animate([{ opacity: 0, transform: "translate(-50%,-8px)" }, { opacity: 1, transform: "translate(-50%,0)" }], { duration: 500 * D0, delay: 520 * D0, fill: "both" }),
+    $id("lbProg").animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 500 * D0, delay: 420 * D0, fill: "both" }),
   ];
   lbAnims[0].onfinish = () => { if (lbOpen){ lbSettled = true; works.style.visibility = "hidden"; } };   // 背后完全被盖住：不再合成
   setTimeout(() => $id("lbClose").focus({ preventScroll: true }), 500 * D0);
@@ -2098,6 +2158,8 @@ function closeLB(instant){
   const a = lbBox.animate([{ transform: "none" }, { transform: fromPanel(i, T) }], { duration: 650 * D0, easing: "cubic-bezier(.7,0,.2,1)", fill: "both" });
   lbFrost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600 * D0, fill: "both" });
   lbBar.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 * D0, fill: "both" });
+  $id("lbDesc").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 * D0, fill: "both" });
+  $id("lbProg").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 * D0, fill: "both" });
   const done = () => { a.cancel(); lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lbv.pause(); lbv.muted = true; window.__bgmDuck && window.__bgmDuck(false); lbOpen = false; wk.playing = -1; panels[i].el.focus({ preventScroll: true }); };
   if (D0) a.onfinish = done; else done();
 }
@@ -2105,7 +2167,7 @@ $id("lbClose").addEventListener("click", () => closeLB());
 lbFrost.addEventListener("click", () => closeLB());
 $id("lbSound").addEventListener("click", () => { lbv.muted = !lbv.muted; window.__bgmDuck && window.__bgmDuck(!lbv.muted); $id("lbSound").textContent = lbv.muted ? "SOUND OFF · 声音关" : "SOUND ON · 声音开"; });
 lb.addEventListener("wheel", e => e.preventDefault(), { passive: false });
-addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Object.assign(lbBox.style, { width: T.w + "px", height: T.h + "px", left: T.x + "px", top: T.y + "px" }); lbBar.style.top = (T.y + T.h + 22) + "px"; });
+addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Object.assign(lbBox.style, { width: T.w + "px", height: T.h + "px", left: T.x + "px", top: T.y + "px" }); lbPlace(T); const dd = $id("lbDesc"); if (!dd.hidden){ dd.style.width = Math.min(T.w, 760) + "px"; dd.style.bottom = (innerHeight - T.y + 14) + "px"; } });
 
 
 /* ===================== 背景音乐 ===================== */
@@ -2180,8 +2242,8 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
    切回简体时把原文放回去。之后页面上新出现的文字（比如切换角色时的解说）也会自动转换。 */
 (() => {
   const WORDS = { "卷发": "捲髮", "金发": "金髮", "短发": "短髮", "撩发": "撩髮", "头发": "頭髮", "发型": "髮型", "联系": "聯繫", "系带": "繫帶", "制作": "製作", "复制": "複製", "定制": "定製" };
-  const S = "软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
-  const T = "軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
+  const S = "历广叙风览营题国负责软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
+  const T = "歷廣敘風覽營題國負責軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
   const MAP = new Map(); [...S].forEach((c, i) => MAP.set(c, [...T][i]));
   const WRE = new RegExp(Object.keys(WORDS).join("|"), "g"), CJK = /[一-鿿]/;
   const toT = x => x.replace(WRE, m => WORDS[m]).replace(/[一-鿿]/g, c => MAP.get(c) || c);
@@ -2218,10 +2280,27 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
   D = await fetch("data.json").then(r => r.json());
   if (!firstImg.complete) await new Promise(r => { firstImg.onload = r; firstImg.onerror = r; });
   const gate = document.getElementById("gate"), gBtn = document.getElementById("gateBtn");
-  const CHW = 100, total = D.hi + D.look + CHW; let got = 0;   // 第一个角色（Yoyo）的序列帧也算进进度，占 100 格：下完才放行，进角色页就能流畅播放
+  const CHW = 100, VW = 400, total = D.hi + D.look + CHW * 3 + VW + AL.length; let got = 0;   // 角色每个 100 格，视频共 400 格，画册每张 1 格   // 第一个角色（Yoyo）的序列帧也算进进度，占 100 格：下完才放行，进角色页就能流畅播放
   window.__gateTick = (x = 1) => { got += x; };
   // 一开始就同时下载 Yoyo 的帧包，不用排在首页图片后面
   const yoyoPack = ttPack("yoyo", f => window.__gateTick(f * CHW)); ttFirst("laura"); ttFirst("vela");
+  const lauraPack = ttPack("laura", f => window.__gateTick(f * CHW)), velaPack = ttPack("vela", f => window.__gateTick(f * CHW));
+  // 作品视频：整段下载进内存，进入后打开、放大都不用再等缓冲
+  const vidsP = codecReady.then(() => Promise.all(WORKS.map(async (w, i) => {
+    const share = VW / WORKS.length; let done = 0;
+    try {
+      const r = await fetch(vsrc(i)); if (!r.ok) throw 0;
+      const len = +r.headers.get("content-length") || 0, parts = []; let have = 0;
+      if (r.body && r.body.getReader && len){ const rd = r.body.getReader();
+        for (;;){ const { done: d, value } = await rd.read(); if (d) break; parts.push(value); have += value.length;
+          const f = Math.min(1, have / len) * share; window.__gateTick(f - done); done = f; } }
+      else parts.push(new Uint8Array(await r.arrayBuffer()));
+      VBLOB[i] = URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
+    } catch (e) {}
+    window.__gateTick(share - done);
+  })));
+  // 画册缩略图：先进浏览器缓存
+  const alP = Promise.all(AL.map(a => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => { window.__gateTick(); res(); }; im.src = alSrc(a.i, "s"); })));
   // 进度条动画：就算图片已经在缓存里，也完整走一遍加载过程（至少约 2.6 秒），真实加载慢的话就等真实进度
   const gBar = document.getElementById("gateBar"), gPct = document.getElementById("gatePct"), GMIN = reduce ? 600 : 2600, gT0 = performance.now();
   let gShown = 0;
@@ -2351,7 +2430,7 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
     for (const z of ["mid", "up", "low"]){ ret[z] = R[z].map(x => x || front()); bridge[z] = Bg[z]; }
     lookReady = true; retReady = true; }
   // 等 Yoyo 下完（最多再等 40 秒，实在太慢就先放行）；另外两个角色放行后在后台接着下
-  await Promise.race([yoyoPack, new Promise(r => setTimeout(r, 40000))]); charsReady = true;
+  await Promise.race([Promise.all([yoyoPack, lauraPack, velaPack, vidsP, alP]), new Promise(r => setTimeout(r, 120000))]); charsReady = true;   // 全部下完才放行（网络极差时最多等 2 分钟）
   ttPack("laura").then(() => ttPack("vela")).then(() => alPreload());
 
 })();
