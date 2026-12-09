@@ -199,6 +199,79 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
   .ab-top{padding:24px}
 }
 
+
+
+/* ===================== 精简：去掉装饰性文字 ===================== */
+.wk-panel .lbl,.ab-label,.ch-label,.al-label,.wk-meta,.wk-now .np,.al-k,.al-size,.wk-num small{display:none!important}
+/* 角色页：桌面也只留名字 + 软件，长文进「详情」侧栏 */
+#chMaking .k,#chMaking .ch-tabs,#chMaking .pane{display:none}
+#chProfile .k,#chProfile .lead,#chProfile .body,#chProfile .ch-tabs,#chProfile .pane{display:none}
+#chProfile .tx{display:flex;flex-direction:column}
+#chProfile .sub{margin-bottom:18px}
+#chProfile .ch-more{display:inline-flex;align-self:flex-start;margin-top:4px;align-items:center;gap:8px;font:inherit;font-family:var(--mono);font-size:10px;letter-spacing:.16em;line-height:1;color:var(--ink);background:rgba(255,255,255,.7);border:1px solid rgba(17,18,22,.25);border-radius:999px;padding:11px 14px;cursor:pointer;transition:background .2s,border-color .2s}
+#chProfile .ch-more:hover{background:#fff;border-color:var(--ink)}
+#chProfile .ch-more i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+@media (min-width:761px){
+  #chars .ch-sheet{display:block;position:absolute;top:0;right:0;bottom:0;width:min(440px,38vw);z-index:8;overflow-y:auto;cursor:auto;
+    background:rgba(246,247,249,.97);border-left:1px solid rgba(17,18,22,.12);box-shadow:-24px 0 60px -20px rgba(17,18,22,.18);padding:104px 44px 48px;box-sizing:border-box;
+    font-size:13px;line-height:1.85;color:var(--ink-2);transform:translateX(104%);transition:transform .55s cubic-bezier(.16,1,.3,1),visibility 0s .55s;visibility:hidden}
+  #chars .ch-sheet.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+  #chars .ch-sheet .x{position:absolute;top:32px;right:44px;font:inherit;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink);background:#fff;border:1px solid rgba(17,18,22,.25);border-radius:999px;padding:9px 13px;cursor:pointer}
+  #chars .ch-sheet h3{margin:0 0 4px;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:52px;line-height:1;color:var(--ink)}
+  #chars .ch-sheet h4{margin:30px 0 10px;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.2em;color:var(--ink-3)}
+  #chars .ch-sheet h5{margin:16px 0 2px;font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.12em;color:var(--ink)}
+  #chars .ch-sheet h5 i{font-style:normal;color:var(--accent);margin-right:6px}
+  #chars .ch-sheet p{margin:0 0 8px}
+  #chars .ch-sheet .sub{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-3)}
+  #chars .ch-sheet .lead{color:var(--ink-3);font-style:italic}
+}
+/* ===================== PROPS 道具 ===================== */
+#props{position:fixed;inset:0;z-index:20;background:radial-gradient(90% 85% at 60% 45%,#F4F5F7 0%,#ECEDEF 55%,#E1E3E7 100%);color:var(--ink);visibility:hidden;clip-path:inset(0 100% 0 0);overflow-x:hidden;overflow-y:auto;font-family:var(--display)}
+#props.open{visibility:visible}
+.pr-wrap{position:relative;display:grid;grid-template-columns:minmax(300px,30vw) 1fr;gap:4vw;padding:176px 48px 56px;min-height:100%;box-sizing:border-box;align-items:start;z-index:2}
+.pr-no{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);margin-bottom:18px}
+.pr-name{margin:0;font-weight:800;font-stretch:118%;font-size:clamp(40px,4.6vw,76px);line-height:.92;letter-spacing:-.035em}
+.pr-cn{margin-top:16px;font-family:var(--cjk);font-size:14px;color:var(--ink-2);letter-spacing:.06em}
+.pr-desc{margin:26px 0 0;max-width:460px}
+.pr-desc .cn{display:block;font-family:var(--cjk);font-size:13.5px;line-height:1.85}
+.pr-desc .en{display:block;margin-top:10px;font-size:13px;line-height:1.65;color:var(--ink-3)}
+.pr-stats{margin:26px 0 0;border-top:1px solid var(--ink);max-width:460px}
+.pr-stats div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0 10px;border-bottom:1px solid rgba(17,18,22,.14)}
+.pr-stats dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-2)}
+.pr-stats dt small{display:block;font-family:var(--cjk);font-size:9px;letter-spacing:.1em;margin-top:3px;color:var(--ink-3)}
+.pr-stats dd{margin:0;font-size:14px;text-align:right}
+.pr-ch{display:flex;flex-direction:column;gap:0;margin-top:26px;max-width:460px}
+.pr-ch button{display:flex;align-items:baseline;gap:12px;width:100%;padding:9px 2px;background:none;border:0;border-bottom:1px solid rgba(17,18,22,.1);font:inherit;color:var(--ink-2);cursor:pointer;text-align:left;transition:color .2s,padding .3s cubic-bezier(.16,1,.3,1)}
+.pr-ch button .n{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-3);width:22px}
+.pr-ch button .t{font-size:14px;flex:1}
+.pr-ch button .t small{font-family:var(--cjk);font-size:11px;margin-left:8px;color:var(--ink-3)}
+.pr-ch button .s{font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.pr-ch button:hover{color:var(--ink);padding-left:8px}
+.pr-ch button.on{color:var(--ink)}
+.pr-ch button.on .n{color:var(--accent)}
+.pr-ch button.on .t::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 8px 2px 0}
+.pr-media{min-width:0}
+.pr-video{position:relative;aspect-ratio:16/9;background:#111216;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(17,18,22,.45)}
+.pr-video video{display:block;width:100%;height:100%;object-fit:cover}
+#props .pr-prog{position:relative;opacity:1;margin-top:10px;left:auto;top:auto;width:auto}
+.lb-tk{position:absolute;inset:0;pointer-events:none}
+.lb-tk i{position:absolute;top:50%;width:2px;height:9px;margin:-4.5px 0 0 -1px;background:rgba(17,18,22,.35);border-radius:1px}
+.pr-shots{display:flex;gap:14px;margin-top:22px;align-items:flex-end}
+.pr-shots button{position:relative;flex:none;height:132px;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
+.pr-shots img{display:block;height:100%;width:auto;border-radius:4px;box-shadow:0 12px 30px -14px rgba(17,18,22,.45);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.pr-shots button:hover img{transform:translateY(-4px)}
+.pr-shots span{display:block;margin-top:9px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-2)}
+.pr-shots span small{font-family:var(--cjk);margin-left:6px;color:var(--ink-3)}
+.pr-view{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(236,237,239,.94);backdrop-filter:blur(8px)}
+.pr-view[hidden]{display:none}
+.pr-view img{max-width:92vw;max-height:80vh;border-radius:4px;box-shadow:0 30px 80px -30px rgba(17,18,22,.5)}
+.pr-view-cap{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-2)}
+@media (max-width:760px){
+  .pr-wrap{grid-template-columns:1fr;padding:150px 20px 48px;gap:28px}
+  .pr-media{order:-1}
+  .pr-shots{overflow-x:auto;padding-bottom:6px}
+  .pr-shots button{height:110px}
+}
 /* ===================== WORKS：斜向视频环 + 石头 ===================== */
 #works{position:fixed;inset:0;z-index:21;background:#E9E9EC;color:var(--ink);visibility:hidden;transform:translateX(-100%);overflow:hidden;font-family:var(--display)}
 #works.open{visibility:visible}
@@ -372,6 +445,7 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
   .item button{font-size:16px}
   .item.near button{font-size:24px}
   .item.active button{font-size:clamp(38px,11vw,48px)}
+  .item.active button.long{font-size:clamp(28px,7.8vw,40px)}
   .item .cn{font-size:11px;letter-spacing:.2em}
   .enter{margin:12px 0 0 30px;gap:12px}
   .enter a{height:32px;padding:0 16px}
@@ -609,8 +683,8 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
   #bgm{left:auto;right:44px;top:55%;transform:translateY(-50%);flex-direction:column;gap:12px;padding:16px 10px 18px}
   #bgm .t{writing-mode:vertical-rl;letter-spacing:.26em}
   /* 进了子页面：缩成贴着右边缘的小按钮，不挡内容 */
-  body:has(#about.open) #bgm,body:has(#works.open) #bgm,body:has(#chars.open) #bgm,body:has(#contact.open) #bgm{right:7px;padding:12px 9px;gap:0}
-  body:has(#about.open) #bgm .t,body:has(#works.open) #bgm .t,body:has(#chars.open) #bgm .t,body:has(#contact.open) #bgm .t{display:none}
+  body:has(#about.open) #bgm,body:has(#props.open) #bgm,body:has(#works.open) #bgm,body:has(#chars.open) #bgm,body:has(#contact.open) #bgm{right:7px;padding:12px 9px;gap:0}
+  body:has(#about.open) #bgm .t,body:has(#props.open) #bgm .t,body:has(#works.open) #bgm .t,body:has(#chars.open) #bgm .t,body:has(#contact.open) #bgm .t{display:none}
   footer .f-right{margin-left:auto}
 }
 
@@ -807,7 +881,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
     <a class="brand" href="#" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
     <div class="tb-nav" role="navigation" aria-label="页面导航" id="tbNav"></div>
     <div class="meta-top">
-      <div class="col"><span>INDEX</span><span id="idxText">02 / 05</span></div>
+      <span id="idxText" hidden></span>
       <div class="col"><span aria-hidden="true">&nbsp;</span><span id="hdDate">2026/12/2</span></div>
     </div>
     <div class="lang" id="lang" role="group" aria-label="简体 / 繁體"><button type="button" data-lang="s" aria-pressed="true">简</button><span aria-hidden="true">/</span><button type="button" data-lang="t" aria-pressed="false">繁</button></div>
@@ -864,7 +938,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
       </div>
     </div>
   </div>
-  <div class="ab-hint" id="abHint"><span class="d">← 拖动 DRAG &nbsp;/&nbsp; 点击翻面 CLICK TO FLIP</span><span class="m">← 拖动旋转 · 轻点翻面 →</span></div>
+  <div class="ab-hint" id="abHint"><span class="d">点击翻面 · CLICK TO FLIP</span><span class="m">← 拖动旋转 · 轻点翻面 →</span></div>
   <div class="ab-more" id="abMore" aria-hidden="true">↓ 下滑查看简介与作品入口</div>
 
   <div class="ab-info">
@@ -872,7 +946,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
     <dl style="margin:0">
       <div class="ab-row"><dt>NAME<small>姓名</small></dt><dd>Wen<small>胡镜文</small></dd></div>
       <div class="ab-row"><dt>ROLE<small>职业</small></dt><dd>Digital Artist<small>数字艺术家</small></dd></div>
-      <div class="ab-row"><dt>SOFTWARE<small>软件</small></dt><dd class="tools"><span class="tl" tabindex="0" title="Blender"><img src="icons/tools/blender.png" alt="Blender" style="height:22px"><span class="tip" aria-hidden="true">BLENDER</span></span><span class="tl" tabindex="0" title="Unreal Engine"><img src="icons/tools/ue.png" alt="Unreal Engine" style="height:34px"><span class="tip" aria-hidden="true">UNREAL ENGINE</span></span><span class="tl" tabindex="0" title="Daz 3D"><img src="icons/tools/daz.png" alt="Daz 3D" style="height:34px"><span class="tip" aria-hidden="true">DAZ 3D</span></span><span class="tl" tabindex="0" title="Premiere Pro"><img src="icons/tools/pr.png" alt="Premiere Pro" style="height:28px"><span class="tip" aria-hidden="true">PREMIERE PRO</span></span><span class="tl" tabindex="0" title="After Effects"><img src="icons/tools/ae.png" alt="After Effects" style="height:28px"><span class="tip" aria-hidden="true">AFTER EFFECTS</span></span><span class="tl" tabindex="0" title="Photoshop"><img src="icons/tools/ps.png" alt="Photoshop" style="height:28px"><span class="tip" aria-hidden="true">PHOTOSHOP</span></span></dd></div>
+      <div class="ab-row"><dt>SOFTWARE<small>软件</small></dt><dd class="tools"><span class="tl" tabindex="0" title="Blender"><img src="icons/tools/blender.png" alt="Blender" style="height:22px"><span class="tip" aria-hidden="true">BLENDER</span></span><span class="tl" tabindex="0" title="Unreal Engine"><img src="icons/tools/ue.png" alt="Unreal Engine" style="height:34px"><span class="tip" aria-hidden="true">UNREAL ENGINE</span></span><span class="tl" tabindex="0" title="Daz 3D"><img src="icons/tools/daz.png" alt="Daz 3D" style="height:34px"><span class="tip" aria-hidden="true">DAZ 3D</span></span><span class="tl" tabindex="0" title="Premiere Pro"><img src="icons/tools/pr.png" alt="Premiere Pro" style="height:28px"><span class="tip" aria-hidden="true">PREMIERE PRO</span></span><span class="tl" tabindex="0" title="After Effects"><img src="icons/tools/ae.png" alt="After Effects" style="height:28px"><span class="tip" aria-hidden="true">AFTER EFFECTS</span></span><span class="tl" tabindex="0" title="Photoshop"><img src="icons/tools/ps.png" alt="Photoshop" style="height:28px"><span class="tip" aria-hidden="true">PHOTOSHOP</span></span><span class="tl" tabindex="0" title="Substance 3D Painter"><img src="icons/tools/pt.png" alt="Substance 3D Painter" style="height:28px"><span class="tip" aria-hidden="true">SUBSTANCE 3D PAINTER</span></span></dd></div>
       <div class="ab-row"><dt>SOCIAL<small>社交</small></dt><dd class="sx"><div class="mail-pop" id="abMailPop" role="dialog" aria-label="邮箱" hidden><span class="k">EMAIL · 邮箱</span><span class="addr" id="abMailAddr">mygmailwew137@gmail.com</span><button type="button" class="ab-back" id="abMailCopy">复制 · COPY</button></div><a href="#" id="abMailBtn" role="button" aria-label="Email" title="Email" aria-expanded="false" aria-controls="abMailPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.3" y="4.3" width="19.4" height="15.4" rx="4"/><path d="M6.5 9l5.5 4 5.5-4"/></svg><span class="tip" aria-hidden="true">EMAIL</span></a><a href="https://www.artstation.com/ella0514_2002" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation"><i class="ico" style="--m:url(icons/artstation.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">ARTSTATION</span></a><a href="https://www.linkedin.com/in/jingwen-hu-265907453/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="ico" style="--m:url(icons/linkedin.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">LINKEDIN</span></a><a href="https://www.instagram.com/wenowo_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="ico" style="--m:url(icons/instagram.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">INSTAGRAM</span></a></dd></div>
       <div class="ab-row"><dt>RESUME<small>简历</small></dt><dd><a class="ab-back cv-dl" href="resume/Jingwen_Hu_3D_Artist_Resume.pdf" download="Jingwen_Hu_3D_Artist_Resume.pdf" target="_blank" rel="noopener">↓ DOWNLOAD PDF · 下载简历</a></dd></div>
     </dl>
@@ -881,13 +955,40 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
   </div>
 </section>
 
-<section id="contact" aria-label="联系 Ella" aria-hidden="true">
+<section id="props" aria-label="道具 Props" aria-hidden="true">
+  <div class="ab-cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="ab-top">
+    <a class="brand" href="#" id="prLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
+    <button class="ab-back" type="button" id="prBack">← BACK<span class="bk-cn"> · 返回</span></button>
+  </div>
+  <div class="ab-label">(03) — PROPS · 道具<br><span>BLENDER · SUBSTANCE 3D PAINTER</span></div>
+  <div class="pr-wrap">
+    <div class="pr-text">
+            <h1 class="pr-name">Original<br>Nightstand</h1>
+      <div class="pr-cn">原创床头柜 · 2026</div>
+      <p class="pr-desc"><span class="cn">一件原创床头柜道具：从参考与草图出发，在 Blender 中建模、整理拓扑并展 UV，再用 Substance 3D Painter 制作 PBR 贴图并渲染。</span><span class="en" lang="en">An original nightstand prop from start to finish: concept sketch, modeling, topology and UVs in Blender, PBR texturing in Substance 3D Painter, and the final render.</span></p>
+      <dl class="pr-stats">
+        <div><dt>TRIS<small>三角面</small></dt><dd>4,224</dd></div>
+        <div><dt>TEXTURE<small>贴图</small></dt><dd>4096 × 1 set</dd></div>
+        <div><dt>SOFTWARE<small>软件</small></dt><dd>Blender · Substance 3D Painter</dd></div>
+      </dl>
+      <div class="pr-ch" id="prCh" role="group" aria-label="流程章节"></div>
+    </div>
+    <div class="pr-media">
+      <div class="pr-video"><video id="prV" muted playsinline loop preload="metadata" poster="props/n_poster.jpg"></video></div>
+      <div class="lb-prog pr-prog"><span class="tm" id="prCur">0:00</span><div class="trk" id="prTrk" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="prFill"></i><span class="lb-tk" id="prTk"></span><b id="prKnob"></b></div><span class="tm" id="prDur">0:00</span></div>
+      <div class="pr-shots" id="prShots"></div>
+    </div>
+  </div>
+  <div class="pr-view" id="prView" hidden><img id="prViewImg" alt=""><span class="pr-view-cap" id="prViewCap"></span><button class="ab-back" type="button" id="prViewX">× CLOSE · 关闭</button></div>
+</section>
+<section id="contact" aria-label="联系 Wen" aria-hidden="true">
   <div class="ab-cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="ab-top">
     <a class="brand" href="#" id="ctLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
     <button class="ab-back" type="button" id="ctBack">← BACK<span class="bk-cn"> · 返回</span></button>
   </div>
-  <div class="ab-label">(05) — CONTACT · 联系<br><span>MAIL / WECHAT / SOCIAL</span></div>
+  <div class="ab-label">(06) — CONTACT · 联系<br><span>MAIL / WECHAT / SOCIAL</span></div>
   <h1 class="ab-name ct-name" aria-label="Contact"><span class="clip"><span class="ch">C</span></span><span class="clip"><span class="ch">o</span></span><span class="clip"><span class="ch">n</span></span><span class="clip"><span class="ch">t</span></span><span class="clip"><span class="ch">a</span></span><span class="clip"><span class="ch">c</span></span><span class="clip"><span class="ch">t</span></span></h1>
   <div class="ct-info">
     <div class="rule"></div>
@@ -897,7 +998,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
       <div class="ab-row"><dt>ARTSTATION<small>作品平台</small></dt><dd><span class="ct-handle">ella0514_2002</span><span class="sx"><a href="https://www.artstation.com/ella0514_2002" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" title="ArtStation"><i class="ico" style="--m:url(icons/artstation.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">ARTSTATION</span></a></span></dd></div>
       <div class="ab-row"><dt>LINKEDIN<small>职业主页</small></dt><dd><span class="ct-handle">jingwen-hu</span><span class="sx"><a href="https://www.linkedin.com/in/jingwen-hu-265907453/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="ico" style="--m:url(icons/linkedin.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">LINKEDIN</span></a></span></dd></div>
       <div class="ab-row"><dt>INSTAGRAM<small>日常</small></dt><dd><span class="ct-handle">@wenowo_</span><span class="sx"><a href="https://www.instagram.com/wenowo_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="ico" style="--m:url(icons/instagram.png)" aria-hidden="true"></i><span class="tip" aria-hidden="true">INSTAGRAM</span></a></span></dd></div>
-      <div class="ab-row"><dt>RESUME<small>简历</small></dt><dd><span class="ct-handle">PDF · 1 PAGE</span><a class="ab-back cv-dl" href="resume/Jingwen_Hu_3D_Artist_Resume.pdf" download="Jingwen_Hu_3D_Artist_Resume.pdf" target="_blank" rel="noopener">↓ DOWNLOAD PDF · 下载简历</a></dd></div>
+      <div class="ab-row"><dt>RESUME<small>简历</small></dt><dd><a class="ab-back cv-dl" href="resume/Jingwen_Hu_3D_Artist_Resume.pdf" download="Jingwen_Hu_3D_Artist_Resume.pdf" target="_blank" rel="noopener">↓ DOWNLOAD PDF · 下载简历</a></dd></div>
     </dl>
   </div>
 </section>
@@ -907,11 +1008,11 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
     <a class="brand" href="#" id="alLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
     <button class="ab-back" type="button" id="alBack">← BACK<span class="bk-cn"> · 返回</span></button>
   </div>
-  <div class="al-label">(04) — ARTBOOK · 画册<br><span>2D ILLUSTRATION / 2021–2026</span></div>
+  <div class="al-label">(05) — ARTBOOK · 画册<br><span>2D ILLUSTRATION / 2021–2026</span></div>
   <div class="al-stage" id="alStage"><div class="al-track" id="alTrack"></div></div>
   <div class="al-cap"><div class="al-k">PLATE</div><div class="al-n" aria-live="polite"><b id="alNum">01</b><span id="alTot"> / 41</span></div><div class="al-size" id="alSize"></div></div>
   <div class="al-scrub" id="alScrub" aria-hidden="true"><i id="alThumb"></i></div>
-  <div class="al-hint">SCROLL / DRAG · 滚动或拖动翻页<span>CLICK · 点击看大图和说明</span></div>
+  <div class="al-hint">点击看大图 · CLICK TO VIEW</div>
   <div class="al-lb" id="alLb" role="dialog" aria-label="作品大图" aria-hidden="true"><figure class="al-fig"><img id="alLbImg" alt=""><figcaption><p class="al-lb-q" id="alLbQ"></p><p class="al-lb-e" id="alLbE" lang="en"></p><span class="al-lb-cap" id="alLbCap"></span></figcaption></figure><button type="button" class="ab-back" id="alLbX">CLOSE · 关闭</button></div>
 </section>
 <section id="chars" aria-label="3D 角色" aria-hidden="true" aria-roledescription="carousel">
@@ -919,7 +1020,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
     <a class="brand" href="#" id="chLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
     <button class="ab-back" type="button" id="chBack">← BACK<span class="bk-cn"> · 返回</span></button>
   </div>
-  <div class="ch-label">(03) — CHARACTERS · 3D 角色<br><span>TURNTABLE + ANIMATION / 2026</span></div>
+  <div class="ch-label">(04) — CHARACTERS · 3D 角色<br><span>TURNTABLE + ANIMATION / 2026</span></div>
   <div class="ch-track" id="chTrack">
     <div class="ch-stage" data-tt="yoyo">
       <div class="cd" aria-hidden="true"></div>
@@ -956,11 +1057,11 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
   <div class="wk-persp"><div class="wk-ringin" id="wkRingIn"><div class="wk-ring" id="wkRing"></div></div></div>
 
   <h2 class="wk-title fd" id="wkTitle"><span class="wk-no">SCENE 01</span><span class="wk-nm">Galaxy Station</span></h2>
-  <div class="wk-meta fd"><span>(02) — WORKS · 作品 / UNREAL ENGINE · DAZ</span><span>5 PROJECTS · 2024–2026</span></div>
+  <div class="wk-meta fd"><span>(02) — ENVIRONMENT · 环境 / UNREAL ENGINE · DAZ</span><span>5 PROJECTS · 2024–2026</span></div>
   <div class="wk-now fd">
     <span class="np"><span class="dot pulse"></span>NOW PLAYING</span>
     <span class="nm" id="wkName"></span>
-    <button class="wk-cta" type="button" id="wkView"><span>View project · 放大观看</span><span class="ar" aria-hidden="true">→</span></button>
+    <button class="wk-cta" type="button" id="wkView"><span>放大观看 · View</span><span class="ar" aria-hidden="true">→</span></button>
   </div>
   <div class="wk-side fd">
     <div class="wk-num"><b><span id="wkNum" style="font-size:inherit;color:inherit">01</span><span> / 05</span></b><small>滚动切换 · SCROLL</small></div>
@@ -969,7 +1070,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
   <div class="m-swipe" aria-hidden="true">← SWIPE · 左右滑动切换 →</div>
   <div class="wk-top">
     <a class="brand" href="#" id="wkLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
-    <div class="r"><button class="ab-back" type="button" id="wkBack">← BACK<span class="bk-cn"> · 返回</span></button><span>02 / 05</span></div>
+    <div class="r"><button class="ab-back" type="button" id="wkBack">← BACK<span class="bk-cn"> · 返回</span></button></div>
   </div>
 </section>
 
@@ -1013,7 +1114,8 @@ const isMobile = () => MQ.matches;
 /* ===================== 滚轮菜单（H 版） ===================== */
 const MENU = [
   { en: "ABOUT",      cn: "关于",    meta: "PROFILE · 个人简介" },
-  { en: "WORKS",      cn: "作品",    meta: "SELECTED PROJECTS · 2024–2026" },
+  { en: "ENVIRONMENT", cn: "环境",   meta: "UE5 SCENES & GAME · 2024–2026" },
+  { en: "PROPS",      cn: "道具",    meta: "FULL PIPELINE · SKETCH TO TEXTURE" },
   { en: "CHARACTERS", cn: "3D 角色", meta: "3D CHARACTER DESIGN" },
   { en: "ARTBOOK",    cn: "画册",    meta: "2D ILLUSTRATION · 41 PLATES" },
   { en: "CONTACT",    cn: "联系",    meta: "MAIL · SOCIAL" }
@@ -1024,7 +1126,7 @@ const els = MENU.map((d, i) => {
   const item = document.createElement("div"); item.className = "item";
   const line = document.createElement("div"); line.className = "line";
   const num = document.createElement("span"); num.className = "num"; num.textContent = String(i + 1).padStart(2, "0");
-  const btn = document.createElement("button"); btn.type = "button"; btn.textContent = d.en;
+  const btn = document.createElement("button"); btn.type = "button"; btn.textContent = d.en; if (d.en.length >= 10) btn.classList.add("long");
   btn.addEventListener("click", () => { if (i === idx) enter(i); else setIdx(i); });
   const cn = document.createElement("span"); cn.className = "cn"; cn.textContent = d.cn;
   line.append(num, btn, cn);
@@ -1052,14 +1154,14 @@ function layout(){
     e.btn.setAttribute("aria-current", k === 0 ? "true" : "false");
   });
   const t = String(idx + 1).padStart(2, "0");
-  document.getElementById("idxText").textContent = `${t} / 05`;
+  document.getElementById("idxText").textContent = `${t} / ${String(MENU.length).padStart(2, "0")}`;
   document.getElementById("hudNum").textContent = t;
   const tb = document.getElementById("tbNav"); tb && tb.querySelectorAll("button").forEach(b => b.classList.toggle("cur", b.dataset.en === MENU[idx].en));
 }
 function setIdx(i){ idx = (i + MENU.length) % MENU.length; layout(); }
 // 顶部导航条：点哪个就把左边菜单转到哪个并进入
 const tbNav = document.getElementById("tbNav");
-["WORKS", "ABOUT", "CHARACTERS", "ARTBOOK", "CONTACT"].forEach((en, j) => {
+["ENVIRONMENT", "PROPS", "ABOUT", "CHARACTERS", "ARTBOOK", "CONTACT"].forEach((en, j) => {
   if (j){ const sp = document.createElement("s"); sp.textContent = "/"; sp.style.setProperty("--n", j * 2 - 1); sp.setAttribute("aria-hidden", "true"); tbNav.append(sp); }
   const b = document.createElement("button"); b.type = "button"; b.textContent = en; b.dataset.en = en; b.style.setProperty("--n", j * 2);
   b.addEventListener("click", () => { const i = MENU.findIndex(m => m.en === en); if (i < 0) return; setIdx(i); enter(i); });
@@ -1092,7 +1194,8 @@ nav.addEventListener("keydown", e => {
 let toastT = 0;
 function enter(i){
   if (MENU[i].en === "ABOUT"){ openAbout(); return; }
-  if (MENU[i].en === "WORKS"){ openWorks(); return; }
+  if (MENU[i].en === "ENVIRONMENT"){ openWorks(); return; }
+  if (MENU[i].en === "PROPS"){ openProps(); return; }
   if (MENU[i].en === "CONTACT"){ openContact(); return; }
   if (MENU[i].en === "CHARACTERS"){ openChars(); return; }
   if (MENU[i].en === "ARTBOOK"){ openAlbum(); return; }
@@ -1176,7 +1279,7 @@ function kFromY(y){
 let ptX = -1, ptY = -1;
 function onPoint(e){
   ptX = e.clientX; ptY = e.clientY;
-  if (aboutOpen || worksOpen || contactOpen || charsOpen || albumOpen) return;
+  if (aboutOpen || worksOpen || contactOpen || charsOpen || albumOpen || propsOpen) return;
   const z = zoneFromPoint(ptX, ptY);
   if (z){ clearTimeout(leaveTimer); leaveTimer = 0; inZone = true; if (look.length) kTarget = kFromY(ptY); }
   else if (inZone && !leaveTimer){ leaveTimer = setTimeout(() => { inZone = false; leaveTimer = 0; }, 120); }
@@ -1191,7 +1294,7 @@ addEventListener("pointerdown", onPoint, true);
 addEventListener("wheel", onPoint, { passive: true, capture: true });
 // 鼠标停着不动时，每帧按最后位置重新算一次（看菜单的图加载好之前算出来的值无效）
 function syncPoint(){
-  if (ptX < 0 || aboutOpen || worksOpen || contactOpen || charsOpen || albumOpen || !look.length) return;
+  if (ptX < 0 || aboutOpen || worksOpen || contactOpen || charsOpen || albumOpen || propsOpen || !look.length) return;
   if (zoneFromPoint(ptX, ptY)){ inZone = true; kTarget = kFromY(ptY); }
 }
 document.addEventListener("pointerleave", e => { if (e.pointerType && e.pointerType !== "mouse") return; clearTimeout(leaveTimer); leaveTimer = 0; inZone = false; ptX = ptY = -1; });
@@ -1292,7 +1395,7 @@ requestAnimationFrame(frame);
 /* ===================== ABOUT：转场 + 卡片 ===================== */
 const about = document.getElementById("about"), card = document.getElementById("card");
 const holo = document.getElementById("holo"), holoB = document.getElementById("holoB"), glare = document.getElementById("glare"), photoAlt = document.getElementById("photoAlt");
-let aboutOpen = false, aboutAnims = [], contactOpen = false, ctAnims = [], charsOpen = false, chAnims = [];
+let aboutOpen = false, aboutAnims = [], contactOpen = false, ctAnims = [], charsOpen = false, chAnims = [], propsOpen = false, prAnims = [];
 // 条形码
 (() => { const bars = document.getElementById("bars"); let seed = 7;
   for (let i = 0; i < 46; i++){ seed = (seed * 9301 + 49297) % 233280; const b = document.createElement("i"); b.style.width = (1 + Math.floor(seed / 233280 * 3)) + "px"; bars.append(b); } })();
@@ -1409,8 +1512,8 @@ function closeAbout(then){
 }
 document.getElementById("abBack").addEventListener("click", () => closeAbout());
 document.getElementById("abLogo").addEventListener("click", e => { e.preventDefault(); closeAbout(); });
-document.getElementById("abWorks").addEventListener("click", () => closeAbout(() => { setIdx(MENU.findIndex(m => m.en === "WORKS")); openWorks(); }));
-addEventListener("keydown", e => { if (e.key !== "Escape") return; if (typeof mailPopOpen === "function" && mailPopOpen()){ abMail(false); abMailBtn.focus(); return; } if (lbOpen) closeLB(); else if (worksOpen) closeWorks(); else if (contactOpen) closeContact(); else if (alLbOpen) alLb(false); else if (albumOpen) closeAlbum(); else if (charsOpen) closeChars(); else if (aboutOpen) closeAbout(); });
+document.getElementById("abWorks").addEventListener("click", () => closeAbout(() => { setIdx(MENU.findIndex(m => m.en === "ENVIRONMENT")); openWorks(); }));
+addEventListener("keydown", e => { if (e.key !== "Escape") return; { const sh = document.getElementById("chSheet"); if (sh && sh.classList.contains("open")){ chSheet(false); return; } } if (typeof mailPopOpen === "function" && mailPopOpen()){ abMail(false); abMailBtn.focus(); return; } if (prViewOpen()) prView(false); else if (lbOpen) closeLB(); else if (propsOpen) closeProps(); else if (worksOpen) closeWorks(); else if (contactOpen) closeContact(); else if (alLbOpen) alLb(false); else if (albumOpen) closeAlbum(); else if (charsOpen) closeChars(); else if (aboutOpen) closeAbout(); });
 
 /* ===================== CONTACT：转场 + 复制邮箱 ===================== */
 const contact = document.getElementById("contact"), ctMail = document.getElementById("ctMail"), ctCopy = document.getElementById("ctCopy");
@@ -1569,7 +1672,7 @@ const chSel = { step: 0, gear: 0 };
 function chInfo(a, fade){
   const c = CH[a], no = String(a + 1).padStart(2, "0"), mk = document.getElementById("chMaking"), pf = document.getElementById("chProfile");
   mk.innerHTML = `<div class="k">MAKING OF · 制作说明</div><div class="ch-specs">${SPECS.map(x => `<span>${x}</span>`).join("")}</div>${tabsHTML(c.steps, chSel.step, "step")}<p class="pane" role="tabpanel">${esc(c.steps[chSel.step][1])}</p>`;
-  pf.innerHTML = `<div class="tx"><div class="k">PROFILE · 角色档案<b>${no} / 0${CN}</b></div><h2>${esc(c.name)}</h2><div class="sub">${c.title.toUpperCase()} · ${esc(c.cn)}</div>${c.lead ? `<p class="lead">${esc(c.lead)}</p>` : ""}<p class="body">${esc(c.body)}</p>${c.gear ? `${tabsHTML(c.gear, chSel.gear, "gear")}<p class="pane" role="tabpanel">${esc(c.gear[chSel.gear][1])}</p>` : ""}</div><button type="button" class="ch-more" id="chMore"><i aria-hidden="true"></i>详情 · INFO</button>`;
+  pf.innerHTML = `<div class="tx"><div class="k">PROFILE · 角色档案<b>${no} / 0${CN}</b></div><h2>${esc(c.name)}</h2><div class="sub">${c.title.toUpperCase()} · ${esc(c.cn)}</div>${c.lead ? `<p class="lead">${esc(c.lead)}</p>` : ""}<p class="body">${esc(c.body)}</p>${c.gear ? `${tabsHTML(c.gear, chSel.gear, "gear")}<p class="pane" role="tabpanel">${esc(c.gear[chSel.gear][1])}</p>` : ""}</div><button type="button" class="ch-more" id="chMore"><i aria-hidden="true"></i>角色与制作 · DETAILS</button>`;
   document.getElementById("chSheet").innerHTML = `<button type="button" class="x" id="chSheetX">CLOSE · 关闭</button><h3>${esc(c.name)}</h3><div class="sub">${c.title.toUpperCase()} · ${esc(c.cn)}</div>
     <h4>PROFILE · 角色档案</h4>${c.lead ? `<p class="lead">${esc(c.lead)}</p>` : ""}<p>${esc(c.body)}</p>${(c.gear || []).map((x, j) => `<h5><i>${String(j + 1).padStart(2, "0")}</i>${esc(x[0])}</h5><p>${esc(x[1])}</p>`).join("")}
     <h4>MAKING OF · 制作说明</h4><div class="ch-specs">${SPECS.map(x => `<span>${x}</span>`).join("")}</div>${c.steps.map((x, j) => `<h5><i>${String(j + 1).padStart(2, "0")}</i>${esc(x[0])}</h5><p>${esc(x[1])}</p>`).join("")}`;
@@ -1582,6 +1685,7 @@ chars.addEventListener("click", e => {
     const nb = chars.querySelector(`.ch-info .ch-tabs button[data-grp="${tb.dataset.grp}"][data-j="${tb.dataset.j}"]`); nb && nb.focus({ preventScroll: true });
     const pn = nb && nb.parentNode.nextElementSibling; if (pn && !reduce) pn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); return; }
   if (e.target.closest("#chMore")) chSheet(true);
+  else if (!e.target.closest(".ch-sheet") && document.getElementById("chSheet").classList.contains("open") && !isMobile()) chSheet(false);
   else if (e.target.closest("#chSheetX")) chSheet(false);
 });
 const cs = { pos: 0, target: 0, v: 0, drag: null, shown: -1 };
@@ -1841,7 +1945,7 @@ const panels = WORKS.map((w, i) => {
   const sh = document.createElement("div"); sh.className = "sheen";
   const lb = document.createElement("span"); lb.className = "lbl"; lb.textContent = w.t;
   const pg = document.createElement("span"); pg.className = "wk-prog"; pg.setAttribute("aria-hidden", "true"); pg.innerHTML = "<i><b></b></i>";
-  b.append(v, sh, lb, pg); ring.append(b);
+  lb.hidden = true; b.append(v, sh, lb, pg); ring.append(b);
   { const seek = e => { const r = pg.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (v.duration) v.currentTime = u * v.duration; };
     pg.addEventListener("pointerdown", e => { e.stopPropagation(); e.preventDefault(); pg.setPointerCapture(e.pointerId); pg.classList.add("drag"); seek(e); });
     pg.addEventListener("pointermove", e => { if (pg.classList.contains("drag")) seek(e); });
@@ -2116,6 +2220,81 @@ function lbProgTick(){
   trk.addEventListener("keydown", e => { if (!lbv.duration) return;
     if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); e.stopPropagation(); lbv.currentTime = Math.max(0, Math.min(lbv.duration, lbv.currentTime + (e.key === "ArrowRight" ? 5 : -5))); } });
 })();
+
+/* ===================== PROPS 道具页 ===================== */
+const PROPS = [{ v: "props/n_video.mp4",
+  ch: [[3.6, "概念", "Concept"], [10.6, "建模", "Modeling"], [33.6, "拓扑与 UV", "Topology & UV"], [39.8, "贴图", "Texturing"], [46.8, "成品", "Final"]],
+  shots: [["props/n_render", "FINAL RENDER", "成品渲染"], ["props/n_model", "MODEL · BLENDER", "白模"], ["props/n_texture", "TEXTURING · SUBSTANCE", "贴图"]] }];
+const PBLOB = [];
+window.openProps = () => openProps();
+const props = document.getElementById("props"), prV = document.getElementById("prV");
+const prSrc = i => PBLOB[i] || (useAV1 ? PROPS[i].v.replace(".mp4", ".av1.mp4") : PROPS[i].v);
+const prViewEl = document.getElementById("prView");
+const prViewOpen = () => !prViewEl.hidden;
+function prView(on, k){
+  if (on){ const sh = PROPS[0].shots[k]; document.getElementById("prViewImg").src = sh[0] + ".webp"; document.getElementById("prViewImg").alt = sh[1];
+    document.getElementById("prViewCap").textContent = `${sh[1]} · ${sh[2]}`; prViewEl.hidden = false; document.getElementById("prViewX").focus({ preventScroll: true }); }
+  else prViewEl.hidden = true;
+}
+document.getElementById("prViewX").addEventListener("click", () => prView(false));
+prViewEl.addEventListener("click", e => { if (e.target === prViewEl) prView(false); });
+(() => { const P = PROPS[0], box = document.getElementById("prCh"), sh = document.getElementById("prShots");
+  P.ch.forEach(([t, cn, en], k) => { const b = document.createElement("button"); b.type = "button";
+    b.innerHTML = `<span class="n">${String(k + 1).padStart(2, "0")}</span><span class="t">${en}<small>${cn}</small></span><span class="s">${fmtT(t)}</span>`;
+    b.addEventListener("click", () => { prV.currentTime = t; prV.play().catch(() => {}); }); box.append(b); });
+  P.shots.forEach(([f, en, cn], k) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `${en} · 查看大图`);
+    b.innerHTML = `<img src="${f}_s.webp" alt="${en}" loading="lazy"><span>${en}<small>${cn}</small></span>`;
+    b.addEventListener("click", () => prView(true, k)); sh.append(b); });
+  const trk = document.getElementById("prTrk"); let drag = false, tkd = 0;
+  const seek = e => { const r = trk.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (prV.duration) prV.currentTime = u * prV.duration; };
+  trk.addEventListener("pointerdown", e => { e.preventDefault(); trk.setPointerCapture(e.pointerId); trk.classList.add("drag"); drag = true; seek(e); });
+  trk.addEventListener("pointermove", e => { if (drag) seek(e); });
+  const up = () => { drag = false; trk.classList.remove("drag"); }; trk.addEventListener("pointerup", up); trk.addEventListener("pointercancel", up);
+  trk.addEventListener("keydown", e => { if (!prV.duration) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); prV.currentTime = Math.max(0, Math.min(prV.duration, prV.currentTime + (e.key === "ArrowRight" ? 5 : -5))); } });
+  const tick = () => { if (!propsOpen) return;
+    const d = prV.duration || 0, u = d ? prV.currentTime / d : 0;
+    document.getElementById("prFill").style.transform = `scaleX(${u.toFixed(4)})`; document.getElementById("prKnob").style.left = (u * 100).toFixed(3) + "%";
+    document.getElementById("prCur").textContent = fmtT(prV.currentTime); document.getElementById("prDur").textContent = fmtT(d); trk.setAttribute("aria-valuenow", Math.round(u * 100));
+    if (d && tkd !== d){ tkd = d; document.getElementById("prTk").innerHTML = P.ch.map(c => `<i style="left:${(c[0] / d * 100).toFixed(2)}%"></i>`).join(""); }
+    let a = -1; P.ch.forEach((c, k) => { if (prV.currentTime >= c[0] - .05) a = k; }); [...box.children].forEach((b, k) => b.classList.toggle("on", k === a));
+    requestAnimationFrame(tick); };
+  window.__prTick = tick;
+})();
+function openProps(){
+  if (propsOpen) return;
+  propsOpen = true; inZone = false;
+  prAnims.forEach(a => a.cancel()); prAnims = [];
+  props.classList.add("open"); props.setAttribute("aria-hidden", "false"); props.scrollTop = 0;
+  codecReady.then(() => { const u = prSrc(0); if (!prV.src || !prV.src.endsWith(u)) prV.src = u; prV.preload = "auto"; try { prV.currentTime = 0; } catch (e) {} prV.play().catch(() => {}); });
+  requestAnimationFrame(window.__prTick);
+  const D0 = reduce ? 0 : 1;
+  const A = (el, kf, o) => { const a = el.animate(kf, { fill: "both", easing: "cubic-bezier(.2,.8,.2,1)", ...o, duration: (o.duration || 600) * D0, delay: (o.delay || 0) * D0 }); prAnims.push(a); return a; };
+  if (MQ.matches){
+    A(props, [{ clipPath: "inset(0 0 0 0)", transform: "translateX(-100%)" }, { clipPath: "inset(0 0 0 0)", transform: "translateX(0)" }], { duration: 900, easing: "cubic-bezier(.77,0,.18,1)" });
+    A(main, [{ transform: "translateX(0)" }, { transform: "translateX(100%)" }], { duration: 900, easing: "cubic-bezier(.77,0,.18,1)" });
+  } else {
+    A(props, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }], { duration: 900, easing: "cubic-bezier(.77,0,.18,1)" });
+    A(main, [{ transform: "translateX(0)", opacity: 1 }, { transform: "translateX(8%)", opacity: .6 }], { duration: 900, easing: "cubic-bezier(.77,0,.18,1)" });
+  }
+  A(props.querySelector(".ab-label"), [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { delay: 700 });
+  [".pr-name", ".pr-cn", ".pr-desc", ".pr-stats", ".pr-ch"].forEach((q, i) => A(props.querySelector(q), [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 800, delay: 650 + i * 80, easing: "cubic-bezier(.16,1,.3,1)" }));
+  A(props.querySelector(".pr-video"), [{ opacity: 0, transform: "translateY(24px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 1000, delay: 600, easing: "cubic-bezier(.16,1,.3,1)" });
+  [".pr-prog", ".pr-shots"].forEach((q, i) => A(props.querySelector(q), [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { delay: 900 + i * 120 }));
+  setTimeout(() => { if (propsOpen) document.getElementById("prBack").focus({ preventScroll: true }); }, 1200 * D0);
+}
+function closeProps(then){
+  if (!propsOpen) return;
+  propsOpen = false; prView(false); prV.pause();
+  prAnims.forEach(a => { const t = a.effect && a.effect.target; if (t === main || t === props) a.cancel(); });
+  const D0 = reduce ? 0 : 1, mob = MQ.matches;
+  const a = props.animate(mob ? [{ clipPath: "inset(0 0 0 0)", transform: "translateX(0)" }, { clipPath: "inset(0 0 0 0)", transform: "translateX(-100%)" }]
+                         : [{ clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 100%)" }], { duration: 800 * D0, easing: "cubic-bezier(.77,0,.18,1)", fill: "both" });
+  main.animate(mob ? [{ transform: "translateX(100%)" }, { transform: "translateX(0)" }]
+                   : [{ transform: "translateX(-6%)", opacity: .6 }, { transform: "translateX(0)", opacity: 1 }], { duration: 800 * D0, easing: "cubic-bezier(.77,0,.18,1)" });
+  a.onfinish = () => { a.cancel(); prAnims.forEach(x => x.cancel()); prAnims = []; props.classList.remove("open"); props.setAttribute("aria-hidden", "true"); nav.focus({ preventScroll: true }); then && then(); };
+}
+document.getElementById("prBack").addEventListener("click", () => closeProps());
+document.getElementById("prLogo").addEventListener("click", e => { e.preventDefault(); closeProps(); });
 function openLB(i){
   if (lbOpen) return;
   if (wkActive() !== i){ wk.target += ((i - wkActive() + NW + 1) % NW) - 1; }
@@ -2242,8 +2421,8 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
    切回简体时把原文放回去。之后页面上新出现的文字（比如切换角色时的解说）也会自动转换。 */
 (() => {
   const WORDS = { "卷发": "捲髮", "金发": "金髮", "短发": "短髮", "撩发": "撩髮", "头发": "頭髮", "发型": "髮型", "联系": "聯繫", "系带": "繫帶", "制作": "製作", "复制": "複製", "定制": "定製" };
-  const S = "历广叙风览营题国负责软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
-  const T = "歷廣敘風覽營題國負責軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
+  const S = "创扑柜历广叙风览营题国负责软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
+  const T = "創撲櫃歷廣敘風覽營題國負責軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
   const MAP = new Map(); [...S].forEach((c, i) => MAP.set(c, [...T][i]));
   const WRE = new RegExp(Object.keys(WORDS).join("|"), "g"), CJK = /[一-鿿]/;
   const toT = x => x.replace(WRE, m => WORDS[m]).replace(/[一-鿿]/g, c => MAP.get(c) || c);
@@ -2280,7 +2459,7 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
   D = await fetch("data.json").then(r => r.json());
   if (!firstImg.complete) await new Promise(r => { firstImg.onload = r; firstImg.onerror = r; });
   const gate = document.getElementById("gate"), gBtn = document.getElementById("gateBtn");
-  const CHW = 100, VW = 400, total = D.hi + D.look + CHW * 3 + VW + AL.length; let got = 0;   // 角色每个 100 格，视频共 400 格，画册每张 1 格   // 第一个角色（Yoyo）的序列帧也算进进度，占 100 格：下完才放行，进角色页就能流畅播放
+  const CHW = 100, VW = 400, PW = 40, total = D.hi + D.look + CHW * 3 + VW + PW + AL.length; let got = 0;   // 角色每个 100 格，视频共 400 格，画册每张 1 格   // 第一个角色（Yoyo）的序列帧也算进进度，占 100 格：下完才放行，进角色页就能流畅播放
   window.__gateTick = (x = 1) => { got += x; };
   // 一开始就同时下载 Yoyo 的帧包，不用排在首页图片后面
   const yoyoPack = ttPack("yoyo", f => window.__gateTick(f * CHW)); ttFirst("laura"); ttFirst("vela");
@@ -2300,6 +2479,8 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
     window.__gateTick(share - done);
   })));
   // 画册缩略图：先进浏览器缓存
+  const prP = codecReady.then(async () => { try { const r = await fetch(prSrc(0)); if (r.ok) PBLOB[0] = URL.createObjectURL(await r.blob()); } catch (e) {} window.__gateTick(PW);
+    await Promise.all(PROPS[0].shots.map(s => new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = s[0] + "_s.webp"; }))); });
   const alP = Promise.all(AL.map(a => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => { window.__gateTick(); res(); }; im.src = alSrc(a.i, "s"); })));
   // 进度条动画：就算图片已经在缓存里，也完整走一遍加载过程（至少约 2.6 秒），真实加载慢的话就等真实进度
   const gBar = document.getElementById("gateBar"), gPct = document.getElementById("gatePct"), GMIN = reduce ? 600 : 2600, gT0 = performance.now();
@@ -2430,7 +2611,7 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
     for (const z of ["mid", "up", "low"]){ ret[z] = R[z].map(x => x || front()); bridge[z] = Bg[z]; }
     lookReady = true; retReady = true; }
   // 等 Yoyo 下完（最多再等 40 秒，实在太慢就先放行）；另外两个角色放行后在后台接着下
-  await Promise.race([Promise.all([yoyoPack, lauraPack, velaPack, vidsP, alP]), new Promise(r => setTimeout(r, 120000))]); charsReady = true;   // 全部下完才放行（网络极差时最多等 2 分钟）
+  await Promise.race([Promise.all([yoyoPack, lauraPack, velaPack, vidsP, prP, alP]), new Promise(r => setTimeout(r, 120000))]); charsReady = true;   // 全部下完才放行（网络极差时最多等 2 分钟）
   ttPack("laura").then(() => ttPack("vela")).then(() => alPreload());
 
 })();
