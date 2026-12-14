@@ -256,8 +256,8 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
 #props .pr-prog{position:relative;opacity:1;margin-top:10px;left:auto;top:auto;width:auto}
 .lb-tk{position:absolute;inset:0;pointer-events:none}
 .lb-tk i{position:absolute;top:50%;width:2px;height:9px;margin:-4.5px 0 0 -1px;background:rgba(17,18,22,.35);border-radius:1px}
-.pr-shots{display:flex;gap:14px;margin-top:22px;align-items:flex-end}
-.pr-shots button{position:relative;flex:none;height:132px;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
+.pr-shots{display:flex;gap:12px;margin-top:22px;align-items:flex-end;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.pr-shots button{position:relative;flex:none;height:112px;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
 .pr-shots img{display:block;height:100%;width:auto;border-radius:4px;box-shadow:0 12px 30px -14px rgba(17,18,22,.45);transition:transform .4s cubic-bezier(.16,1,.3,1)}
 .pr-shots button:hover img{transform:translateY(-4px)}
 .pr-shots span{display:block;margin-top:9px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-2)}
@@ -966,11 +966,12 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
     <div class="pr-text">
             <h1 class="pr-name">Original<br>Nightstand</h1>
       <div class="pr-cn">原创床头柜 · 2026</div>
-      <p class="pr-desc"><span class="cn">一件原创床头柜道具：从参考与草图出发，在 Blender 中建模、整理拓扑并展 UV，再用 Substance 3D Painter 制作 PBR 贴图并渲染。</span><span class="en" lang="en">An original nightstand prop from start to finish: concept sketch, modeling, topology and UVs in Blender, PBR texturing in Substance 3D Painter, and the final render.</span></p>
+      <p class="pr-desc"><span class="cn">一件原创床头柜道具：从参考与草图出发，在 Blender 中建模、整理拓扑并展 UV，再用 Substance 3D Painter 制作 PBR 贴图并渲染，最后导入《模拟人生 4》，做成游戏里能用的自制家具。</span><span class="en" lang="en">An original nightstand prop from start to finish: concept sketch, modeling, topology and UVs in Blender, PBR texturing in Substance 3D Painter and the final render, then imported into The Sims 4 as a working custom object.</span></p>
       <dl class="pr-stats">
         <div><dt>TRIS<small>三角面</small></dt><dd>4,224</dd></div>
         <div><dt>TEXTURE<small>贴图</small></dt><dd>4096 × 1 set</dd></div>
         <div><dt>SOFTWARE<small>软件</small></dt><dd>Blender · Substance 3D Painter</dd></div>
+        <div><dt>IN GAME<small>游戏内</small></dt><dd>The Sims 4 · Custom Content</dd></div>
       </dl>
       <div class="pr-ch" id="prCh" role="group" aria-label="流程章节"></div>
     </div>
@@ -2226,7 +2227,7 @@ function lbProgTick(){
 /* ===================== PROPS 道具页 ===================== */
 const PROPS = [{ v: "props/n_video.mp4",
   ch: [[3.6, "概念", "Concept"], [10.6, "建模", "Modeling"], [33.6, "拓扑与 UV", "Topology & UV"], [39.8, "贴图", "Texturing"], [46.8, "成品", "Final"]],
-  shots: [["props/n_render", "FINAL RENDER", "成品渲染"], ["props/n_model", "MODEL · BLENDER", "白模"], ["props/n_texture", "TEXTURING · SUBSTANCE", "贴图"]] }];
+  shots: [["props/n_render", "FINAL RENDER", "成品渲染"], ["props/n_model", "MODEL · BLENDER", "白模"], ["props/n_texture", "TEXTURING · SUBSTANCE", "贴图"], ["props/n_s4s", "SIMS 4 STUDIO", "导入"], ["props/n_sims", "IN GAME · THE SIMS 4", "游戏内"]] }];
 const PBLOB = [];
 window.openProps = () => openProps();
 const props = document.getElementById("props"), prV = document.getElementById("prV");
@@ -2423,8 +2424,8 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
    切回简体时把原文放回去。之后页面上新出现的文字（比如切换角色时的解说）也会自动转换。 */
 (() => {
   const WORDS = { "卷发": "捲髮", "金发": "金髮", "短发": "短髮", "撩发": "撩髮", "头发": "頭髮", "发型": "髮型", "联系": "聯繫", "系带": "繫帶", "制作": "製作", "复制": "複製", "定制": "定製" };
-  const S = "报创扑柜历广叙风览营题国负责软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
-  const T = "報創撲櫃歷廣敘風覽營題國負責軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
+  const S = "拟戏报创扑柜历广叙风览营题国负责软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
+  const T = "擬戲報創撲櫃歷廣敘風覽營題國負責軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
   const MAP = new Map(); [...S].forEach((c, i) => MAP.set(c, [...T][i]));
   const WRE = new RegExp(Object.keys(WORDS).join("|"), "g"), CJK = /[一-鿿]/;
   const toT = x => x.replace(WRE, m => WORDS[m]).replace(/[一-鿿]/g, c => MAP.get(c) || c);
