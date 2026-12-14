@@ -13,7 +13,6 @@ One URL, two layouts: screens 760px wide or narrower get the phone layout, wider
 - **Characters** — three Daz characters (Yoyo, Laura, Vela) on CD-style pedestals with profile and making-of notes. Each character's frames are packed into one file (`chars/*.pack.webp`) so they download in a single request.
 - **Artbook** — 41 illustrations in a 3D card row; the centre one pops out, click it for the full image and a bilingual one-line note (`album/NNs.webp` for the row, `album/NNl.webp` for the full view).
 - **Props** — `props/`: full-pipeline nightstand (video with chapter jumps, process shots).
-- **Resume** — `resume/Jingwen_Hu_3D_Artist_Resume.pdf`, download buttons on About and Contact.
 - **Contact** — email and WeChat (each with a copy button), ArtStation, LinkedIn, Instagram.
 - **Fonts** — all web fonts are self-hosted in `fonts/` (no Google Fonts request). The Chinese font is subset to the characters the page uses; regenerate it after adding new Chinese text.
 - **Music** — `audio/bgm.mp3`, toggle in the top bar.
