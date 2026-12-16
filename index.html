@@ -225,6 +225,26 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
   #chars .ch-sheet .sub{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-3)}
   #chars .ch-sheet .lead{color:var(--ink-3);font-style:italic}
 }
+
+/* ===================== ADS 买量素材 ===================== */
+#ads{position:fixed;inset:0;z-index:20;background:radial-gradient(90% 85% at 60% 45%,#F4F5F7 0%,#ECEDEF 55%,#E1E3E7 100%);color:var(--ink);visibility:hidden;clip-path:inset(0 100% 0 0);overflow-x:hidden;overflow-y:auto;font-family:var(--display)}
+#ads.open{visibility:visible}
+.ad-wrap{grid-template-columns:minmax(300px,32vw) 1fr}
+.ad-note{margin:18px 0 0;max-width:460px;font-family:var(--cjk);font-size:11px;line-height:1.7;color:var(--ink-3)}
+.ad-note span{display:block;font-family:var(--display)}
+.ad-media{display:flex;gap:clamp(16px,2.4vw,36px);justify-content:center;align-items:flex-start}
+.ad-fig{margin:0;flex:0 1 auto}
+.ad-v{position:relative;height:min(68vh,640px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111216;box-shadow:0 30px 70px -30px rgba(17,18,22,.5)}
+.ad-v video{display:block;width:100%;height:100%;object-fit:cover}
+.ad-fig figcaption{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-2)}
+.ad-fig figcaption small{font-family:var(--cjk);margin-left:8px;color:var(--ink-3);letter-spacing:.06em}
+.ad-snd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:inherit;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#fff;background:rgba(17,18,22,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.ad-snd[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+@media (max-width:760px){
+  .ad-wrap{grid-template-columns:1fr}
+  .ad-media{order:-1;gap:12px}
+  .ad-v{height:auto;width:42vw}
+}
 /* ===================== PROPS 道具 ===================== */
 #props{position:fixed;inset:0;z-index:20;background:radial-gradient(90% 85% at 60% 45%,#F4F5F7 0%,#ECEDEF 55%,#E1E3E7 100%);color:var(--ink);visibility:hidden;clip-path:inset(0 100% 0 0);overflow-x:hidden;overflow-y:auto;font-family:var(--display)}
 #props.open{visibility:visible}
@@ -683,8 +703,8 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
   #bgm{left:auto;right:44px;top:55%;transform:translateY(-50%);flex-direction:column;gap:12px;padding:16px 10px 18px}
   #bgm .t{writing-mode:vertical-rl;letter-spacing:.26em}
   /* 进了子页面：缩成贴着右边缘的小按钮，不挡内容 */
-  body:has(#about.open) #bgm,body:has(#props.open) #bgm,body:has(#works.open) #bgm,body:has(#chars.open) #bgm,body:has(#contact.open) #bgm{right:7px;padding:12px 9px;gap:0}
-  body:has(#about.open) #bgm .t,body:has(#props.open) #bgm .t,body:has(#works.open) #bgm .t,body:has(#chars.open) #bgm .t,body:has(#contact.open) #bgm .t{display:none}
+  body:has(#about.open) #bgm,body:has(#props.open) #bgm,body:has(#ads.open) #bgm,body:has(#works.open) #bgm,body:has(#chars.open) #bgm,body:has(#contact.open) #bgm{right:7px;padding:12px 9px;gap:0}
+  body:has(#about.open) #bgm .t,body:has(#props.open) #bgm .t,body:has(#ads.open) #bgm .t,body:has(#works.open) #bgm .t,body:has(#chars.open) #bgm .t,body:has(#contact.open) #bgm .t{display:none}
   footer .f-right{margin-left:auto}
 }
 
@@ -982,13 +1002,40 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
   </div>
   <div class="pr-view" id="prView" hidden><img id="prViewImg" alt=""><span class="pr-view-cap" id="prViewCap"></span><button class="ab-back" type="button" id="prViewX">× CLOSE · 关闭</button></div>
 </section>
+<section id="ads" aria-label="买量素材 Ads" aria-hidden="true">
+  <div class="ab-cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="ab-top">
+    <a class="brand" href="#" id="adLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
+    <button class="ab-back" type="button" id="adBack">← BACK<span class="bk-cn"> · 返回</span></button>
+  </div>
+  <div class="ab-label">(04) — ADS · 买量素材<br><span>UE5 · NIAGARA · SEQUENCER</span></div>
+  <div class="pr-wrap ad-wrap">
+    <div class="pr-text">
+      <h1 class="pr-name">Mob Control<br>UA Creative</h1>
+      <div class="pr-cn">Mob Control 风格竖版买量素材 · 个人练习 · 2026</div>
+      <p class="pr-desc"><span class="cn">为手游买量视频岗位专门制作，仿 Mob Control 玩法的竖版 3D 买量素材，从分镜到成片独立完成，用时一天半。先研究 TikTok 上热门素材的玩法呈现与节奏，再构思自己的版本：几秒内讲清玩法，再用反馈和节奏抓住用户。</span><span class="en" lang="en">A vertical 3D UA ad in the style of Mob Control, made solo from storyboard to final cut in a day and a half for a mobile UA video role. I studied top-performing TikTok creatives first, then built my own version: explain the mechanic in seconds, then hook the viewer with feedback and pacing.</span></p>
+      <dl class="pr-stats">
+        <div><dt>MODELING<small>建模</small></dt><dd>Blender · cannon, crowd &amp; animation, ×2 gate</dd></div>
+        <div><dt>SCENE<small>场景</small></dt><dd>UE5 · Fab assets</dd></div>
+        <div><dt>CROWD FX<small>人群</small></dt><dd>Niagara · Codex-assisted</dd></div>
+        <div><dt>CAMERA<small>镜头</small></dt><dd>Sequencer</dd></div>
+        <div><dt>OUTPUT<small>输出</small></dt><dd>iOS 9:16 · 1080 × 1920</dd></div>
+      </dl>
+      <p class="ad-note">非官方素材，未使用游戏官方模型与素材。<span lang="en">Unofficial practice piece; no official game assets used.</span></p>
+    </div>
+    <div class="ad-media">
+      <figure class="ad-fig"><div class="ad-v"><video id="adV0" muted playsinline loop preload="metadata" poster="ads/mc_raw.jpg"></video></div><figcaption>RAW RENDER<small>渲染原画面</small></figcaption></figure>
+      <figure class="ad-fig"><div class="ad-v"><video id="adV1" muted playsinline loop preload="metadata" poster="ads/mc_final.jpg"></video><button class="ad-snd" type="button" id="adSnd" aria-pressed="false">SOUND OFF · 开声音</button></div><figcaption>FINAL AD<small>成片 · 界面与动效</small></figcaption></figure>
+    </div>
+  </div>
+</section>
 <section id="contact" aria-label="联系 Wen" aria-hidden="true">
   <div class="ab-cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="ab-top">
     <a class="brand" href="#" id="ctLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
     <button class="ab-back" type="button" id="ctBack">← BACK<span class="bk-cn"> · 返回</span></button>
   </div>
-  <div class="ab-label">(06) — CONTACT · 联系<br><span>MAIL / WECHAT / SOCIAL</span></div>
+  <div class="ab-label">(07) — CONTACT · 联系<br><span>MAIL / WECHAT / SOCIAL</span></div>
   <h1 class="ab-name ct-name" aria-label="Contact"><span class="clip"><span class="ch">C</span></span><span class="clip"><span class="ch">o</span></span><span class="clip"><span class="ch">n</span></span><span class="clip"><span class="ch">t</span></span><span class="clip"><span class="ch">a</span></span><span class="clip"><span class="ch">c</span></span><span class="clip"><span class="ch">t</span></span></h1>
   <div class="ct-info">
     <div class="rule"></div>
@@ -1007,7 +1054,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
     <a class="brand" href="#" id="alLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
     <button class="ab-back" type="button" id="alBack">← BACK<span class="bk-cn"> · 返回</span></button>
   </div>
-  <div class="al-label">(05) — ARTBOOK · 画册<br><span>2D ILLUSTRATION / 2021–2026</span></div>
+  <div class="al-label">(06) — ARTBOOK · 画册<br><span>2D ILLUSTRATION / 2021–2026</span></div>
   <div class="al-stage" id="alStage"><div class="al-track" id="alTrack"></div></div>
   <div class="al-cap"><div class="al-k">PLATE</div><div class="al-n" aria-live="polite"><b id="alNum">01</b><span id="alTot"> / 42</span></div><div class="al-size" id="alSize"></div></div>
   <div class="al-scrub" id="alScrub" aria-hidden="true"><i id="alThumb"></i></div>
@@ -1019,7 +1066,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
     <a class="brand" href="#" id="chLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
     <button class="ab-back" type="button" id="chBack">← BACK<span class="bk-cn"> · 返回</span></button>
   </div>
-  <div class="ch-label">(04) — CHARACTERS · 3D 角色<br><span>TURNTABLE + ANIMATION / 2026</span></div>
+  <div class="ch-label">(05) — CHARACTERS · 3D 角色<br><span>TURNTABLE + ANIMATION / 2026</span></div>
   <div class="ch-track" id="chTrack">
     <div class="ch-stage" data-tt="yoyo">
       <div class="cd" aria-hidden="true"></div>
@@ -1115,6 +1162,7 @@ const MENU = [
   { en: "ABOUT",      cn: "关于",    meta: "PROFILE · 个人简介" },
   { en: "ENVIRONMENT", cn: "环境",   meta: "UE5 SCENES & GAME · 2024–2026" },
   { en: "PROPS",      cn: "道具",    meta: "FULL PIPELINE · SKETCH TO TEXTURE" },
+  { en: "ADS",        cn: "买量素材", meta: "MOB CONTROL-STYLE UA AD · UE5" },
   { en: "CHARACTERS", cn: "3D 角色", meta: "3D CHARACTER DESIGN" },
   { en: "ARTBOOK",    cn: "画册",    meta: "2D ILLUSTRATION · 42 PLATES" },
   { en: "CONTACT",    cn: "联系",    meta: "MAIL · SOCIAL" }
@@ -1160,7 +1208,7 @@ function layout(){
 function setIdx(i){ idx = (i + MENU.length) % MENU.length; layout(); }
 // 顶部导航条：点哪个就把左边菜单转到哪个并进入
 const tbNav = document.getElementById("tbNav");
-["ENVIRONMENT", "PROPS", "ABOUT", "CHARACTERS", "ARTBOOK", "CONTACT"].forEach((en, j) => {
+["ENVIRONMENT", "PROPS", "ADS", "ABOUT", "CHARACTERS", "ARTBOOK", "CONTACT"].forEach((en, j) => {
   if (j){ const sp = document.createElement("s"); sp.textContent = "/"; sp.style.setProperty("--n", j * 2 - 1); sp.setAttribute("aria-hidden", "true"); tbNav.append(sp); }
   const b = document.createElement("button"); b.type = "button"; b.textContent = en; b.dataset.en = en; b.style.setProperty("--n", j * 2);
   b.addEventListener("click", () => { const i = MENU.findIndex(m => m.en === en); if (i < 0) return; setIdx(i); enter(i); });
@@ -1195,6 +1243,7 @@ function enter(i){
   if (MENU[i].en === "ABOUT"){ openAbout(); return; }
   if (MENU[i].en === "ENVIRONMENT"){ openWorks(); return; }
   if (MENU[i].en === "PROPS"){ openProps(); return; }
+  if (MENU[i].en === "ADS"){ openAds(); return; }
   if (MENU[i].en === "CONTACT"){ openContact(); return; }
   if (MENU[i].en === "CHARACTERS"){ openChars(); return; }
   if (MENU[i].en === "ARTBOOK"){ openAlbum(); return; }
@@ -1278,7 +1327,7 @@ function kFromY(y){
 let ptX = -1, ptY = -1;
 function onPoint(e){
   ptX = e.clientX; ptY = e.clientY;
-  if (aboutOpen || worksOpen || contactOpen || charsOpen || albumOpen || propsOpen) return;
+  if (aboutOpen || worksOpen || contactOpen || charsOpen || albumOpen || propsOpen || adsOpen) return;
   const z = zoneFromPoint(ptX, ptY);
   if (z){ clearTimeout(leaveTimer); leaveTimer = 0; inZone = true; if (look.length) kTarget = kFromY(ptY); }
   else if (inZone && !leaveTimer){ leaveTimer = setTimeout(() => { inZone = false; leaveTimer = 0; }, 120); }
@@ -1293,7 +1342,7 @@ addEventListener("pointerdown", onPoint, true);
 addEventListener("wheel", onPoint, { passive: true, capture: true });
 // 鼠标停着不动时，每帧按最后位置重新算一次（看菜单的图加载好之前算出来的值无效）
 function syncPoint(){
-  if (ptX < 0 || aboutOpen || worksOpen || contactOpen || charsOpen || albumOpen || propsOpen || !look.length) return;
+  if (ptX < 0 || aboutOpen || worksOpen || contactOpen || charsOpen || albumOpen || propsOpen || adsOpen || !look.length) return;
   if (zoneFromPoint(ptX, ptY)){ inZone = true; kTarget = kFromY(ptY); }
 }
 document.addEventListener("pointerleave", e => { if (e.pointerType && e.pointerType !== "mouse") return; clearTimeout(leaveTimer); leaveTimer = 0; inZone = false; ptX = ptY = -1; });
@@ -1512,7 +1561,7 @@ function closeAbout(then){
 document.getElementById("abBack").addEventListener("click", () => closeAbout());
 document.getElementById("abLogo").addEventListener("click", e => { e.preventDefault(); closeAbout(); });
 document.getElementById("abWorks").addEventListener("click", () => closeAbout(() => { setIdx(MENU.findIndex(m => m.en === "ENVIRONMENT")); openWorks(); }));
-addEventListener("keydown", e => { if (e.key !== "Escape") return; { const sh = document.getElementById("chSheet"); if (sh && sh.classList.contains("open")){ chSheet(false); return; } } if (typeof mailPopOpen === "function" && mailPopOpen()){ abMail(false); abMailBtn.focus(); return; } if (prViewOpen()) prView(false); else if (lbOpen) closeLB(); else if (propsOpen) closeProps(); else if (worksOpen) closeWorks(); else if (contactOpen) closeContact(); else if (alLbOpen) alLb(false); else if (albumOpen) closeAlbum(); else if (charsOpen) closeChars(); else if (aboutOpen) closeAbout(); });
+addEventListener("keydown", e => { if (e.key !== "Escape") return; { const sh = document.getElementById("chSheet"); if (sh && sh.classList.contains("open")){ chSheet(false); return; } } if (typeof mailPopOpen === "function" && mailPopOpen()){ abMail(false); abMailBtn.focus(); return; } if (prViewOpen()) prView(false); else if (lbOpen) closeLB(); else if (propsOpen) closeProps(); else if (adsOpen) closeAds(); else if (worksOpen) closeWorks(); else if (contactOpen) closeContact(); else if (alLbOpen) alLb(false); else if (albumOpen) closeAlbum(); else if (charsOpen) closeChars(); else if (aboutOpen) closeAbout(); });
 
 /* ===================== CONTACT：转场 + 复制邮箱 ===================== */
 const contact = document.getElementById("contact"), ctMail = document.getElementById("ctMail"), ctCopy = document.getElementById("ctCopy");
@@ -2296,6 +2345,48 @@ function closeProps(then){
 }
 document.getElementById("prBack").addEventListener("click", () => closeProps());
 document.getElementById("prLogo").addEventListener("click", e => { e.preventDefault(); closeProps(); });
+
+/* ===================== ADS 买量素材页 ===================== */
+const ADS = ["ads/mc_raw.mp4", "ads/mc_final.mp4"], ABLOB = [];
+const adSrc = i => ABLOB[i] || (useAV1 ? ADS[i].replace(".mp4", ".av1.mp4") : ADS[i]);
+const ads = document.getElementById("ads"), adV = [document.getElementById("adV0"), document.getElementById("adV1")], adSnd = document.getElementById("adSnd");
+let adsOpen = false, adAnims = [];
+window.openAds = () => openAds();
+adSnd.addEventListener("click", () => { const v = adV[1], on = v.muted; v.muted = !on; adSnd.setAttribute("aria-pressed", String(on)); adSnd.textContent = on ? "SOUND ON · 关声音" : "SOUND OFF · 开声音";
+  if (on){ try { const b = document.getElementById("bgmA"); if (b && !b.paused) b.volume = .25; } catch (e) {} v.play().catch(() => {}); } });
+function openAds(){
+  if (adsOpen) return;
+  adsOpen = true; inZone = false;
+  adAnims.forEach(a => a.cancel()); adAnims = [];
+  ads.classList.add("open"); ads.setAttribute("aria-hidden", "false"); ads.scrollTop = 0;
+  codecReady.then(() => adV.forEach((v, i) => { const u = adSrc(i); if (!v.src || !v.src.endsWith(u)) v.src = u; v.preload = "auto"; try { v.currentTime = 0; } catch (e) {} v.play().catch(() => {}); }));
+  const D0 = reduce ? 0 : 1;
+  const A = (el, kf, o) => { const a = el.animate(kf, { fill: "both", easing: "cubic-bezier(.2,.8,.2,1)", ...o, duration: (o.duration || 600) * D0, delay: (o.delay || 0) * D0 }); adAnims.push(a); return a; };
+  if (MQ.matches){
+    A(ads, [{ clipPath: "inset(0 0 0 0)", transform: "translateX(-100%)" }, { clipPath: "inset(0 0 0 0)", transform: "translateX(0)" }], { duration: 900, easing: "cubic-bezier(.77,0,.18,1)" });
+    A(main, [{ transform: "translateX(0)" }, { transform: "translateX(100%)" }], { duration: 900, easing: "cubic-bezier(.77,0,.18,1)" });
+  } else {
+    A(ads, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }], { duration: 900, easing: "cubic-bezier(.77,0,.18,1)" });
+    A(main, [{ transform: "translateX(0)", opacity: 1 }, { transform: "translateX(8%)", opacity: .6 }], { duration: 900, easing: "cubic-bezier(.77,0,.18,1)" });
+  }
+  [".pr-name", ".pr-cn", ".pr-desc", ".pr-stats", ".ad-note"].forEach((q, i) => A(ads.querySelector(q), [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 800, delay: 650 + i * 80, easing: "cubic-bezier(.16,1,.3,1)" }));
+  ads.querySelectorAll(".ad-fig").forEach((f, i) => A(f, [{ opacity: 0, transform: "translateY(28px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 1000, delay: 600 + i * 140, easing: "cubic-bezier(.16,1,.3,1)" }));
+  setTimeout(() => { if (adsOpen) document.getElementById("adBack").focus({ preventScroll: true }); }, 1200 * D0);
+}
+function closeAds(then){
+  if (!adsOpen) return;
+  adsOpen = false; adV.forEach(v => { v.pause(); v.muted = true; }); adSnd.setAttribute("aria-pressed", "false"); adSnd.textContent = "SOUND OFF · 开声音";
+  try { const b = document.getElementById("bgmA"); if (b) b.volume = 1; } catch (e) {}
+  adAnims.forEach(a => { const t = a.effect && a.effect.target; if (t === main || t === ads) a.cancel(); });
+  const D0 = reduce ? 0 : 1, mob = MQ.matches;
+  const a = ads.animate(mob ? [{ clipPath: "inset(0 0 0 0)", transform: "translateX(0)" }, { clipPath: "inset(0 0 0 0)", transform: "translateX(-100%)" }]
+                       : [{ clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 100%)" }], { duration: 800 * D0, easing: "cubic-bezier(.77,0,.18,1)", fill: "both" });
+  main.animate(mob ? [{ transform: "translateX(100%)" }, { transform: "translateX(0)" }]
+                   : [{ transform: "translateX(-6%)", opacity: .6 }, { transform: "translateX(0)", opacity: 1 }], { duration: 800 * D0, easing: "cubic-bezier(.77,0,.18,1)" });
+  a.onfinish = () => { a.cancel(); adAnims.forEach(x => x.cancel()); adAnims = []; ads.classList.remove("open"); ads.setAttribute("aria-hidden", "true"); nav.focus({ preventScroll: true }); then && then(); };
+}
+document.getElementById("adBack").addEventListener("click", () => closeAds());
+document.getElementById("adLogo").addEventListener("click", e => { e.preventDefault(); closeAds(); });
 function openLB(i){
   if (lbOpen) return;
   if (wkActive() !== i){ wk.target += ((i - wkActive() + NW + 1) % NW) - 1; }
@@ -2422,8 +2513,8 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
    切回简体时把原文放回去。之后页面上新出现的文字（比如切换角色时的解说）也会自动转换。 */
 (() => {
   const WORDS = { "卷发": "捲髮", "金发": "金髮", "短发": "短髮", "撩发": "撩髮", "头发": "頭髮", "发型": "髮型", "联系": "聯繫", "系带": "繫帶", "制作": "製作", "复制": "複製", "定制": "定製" };
-  const S = "拟戏报创扑柜历广叙风览营题国负责软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
-  const T = "擬戲報創撲櫃歷廣敘風覽營題國負責軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
+  const S = "买竖岗热户样拟戏报创扑柜历广叙风览营题国负责软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
+  const T = "買豎崗熱戶樣擬戲報創撲櫃歷廣敘風覽營題國負責軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
   const MAP = new Map(); [...S].forEach((c, i) => MAP.set(c, [...T][i]));
   const WRE = new RegExp(Object.keys(WORDS).join("|"), "g"), CJK = /[一-鿿]/;
   const toT = x => x.replace(WRE, m => WORDS[m]).replace(/[一-鿿]/g, c => MAP.get(c) || c);
@@ -2460,7 +2551,7 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
   D = await fetch("data.json").then(r => r.json());
   if (!firstImg.complete) await new Promise(r => { firstImg.onload = r; firstImg.onerror = r; });
   const gate = document.getElementById("gate"), gBtn = document.getElementById("gateBtn");
-  const CHW = 100, VW = 400, PW = 40, total = D.hi + D.look + CHW * 3 + VW + PW + AL.length; let got = 0;   // 角色每个 100 格，视频共 400 格，画册每张 1 格   // 第一个角色（Yoyo）的序列帧也算进进度，占 100 格：下完才放行，进角色页就能流畅播放
+  const CHW = 100, VW = 400, PW = 40, AW = 80, total = D.hi + D.look + CHW * 3 + VW + PW + AW + AL.length; let got = 0;   // 角色每个 100 格，视频共 400 格，画册每张 1 格   // 第一个角色（Yoyo）的序列帧也算进进度，占 100 格：下完才放行，进角色页就能流畅播放
   window.__gateTick = (x = 1) => { got += x; };
   // 一开始就同时下载 Yoyo 的帧包，不用排在首页图片后面
   const yoyoPack = ttPack("yoyo", f => window.__gateTick(f * CHW)); ttFirst("laura"); ttFirst("vela");
@@ -2482,6 +2573,7 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
   // 画册缩略图：先进浏览器缓存
   const prP = codecReady.then(async () => { try { const r = await fetch(prSrc(0)); if (r.ok) PBLOB[0] = URL.createObjectURL(await r.blob()); } catch (e) {} window.__gateTick(PW);
     await Promise.all(PROPS[0].shots.map(s => new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = s[0] + "_s.webp"; }))); });
+  const adP = codecReady.then(() => Promise.all(ADS.map(async (u, i) => { try { const r = await fetch(adSrc(i)); if (r.ok) ABLOB[i] = URL.createObjectURL(await r.blob()); } catch (e) {} window.__gateTick(AW / 2); })));
   const alP = Promise.all(AL.map(a => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => { window.__gateTick(); res(); }; im.src = alSrc(a.i, "s"); })));
   // 进度条动画：就算图片已经在缓存里，也完整走一遍加载过程（至少约 2.6 秒），真实加载慢的话就等真实进度
   const gBar = document.getElementById("gateBar"), gPct = document.getElementById("gatePct"), GMIN = reduce ? 600 : 2600, gT0 = performance.now();
@@ -2612,7 +2704,7 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
     for (const z of ["mid", "up", "low"]){ ret[z] = R[z].map(x => x || front()); bridge[z] = Bg[z]; }
     lookReady = true; retReady = true; }
   // 等 Yoyo 下完（最多再等 40 秒，实在太慢就先放行）；另外两个角色放行后在后台接着下
-  await Promise.race([Promise.all([yoyoPack, lauraPack, velaPack, vidsP, prP, alP]), new Promise(r => setTimeout(r, 120000))]); charsReady = true;   // 全部下完才放行（网络极差时最多等 2 分钟）
+  await Promise.race([Promise.all([yoyoPack, lauraPack, velaPack, vidsP, prP, adP, alP]), new Promise(r => setTimeout(r, 120000))]); charsReady = true;   // 全部下完才放行（网络极差时最多等 2 分钟）
   ttPack("laura").then(() => ttPack("vela")).then(() => alPreload());
 
 })();
