@@ -249,7 +249,13 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
 #props{position:fixed;inset:0;z-index:20;background:radial-gradient(90% 85% at 60% 45%,#F4F5F7 0%,#ECEDEF 55%,#E1E3E7 100%);color:var(--ink);visibility:hidden;clip-path:inset(0 100% 0 0);overflow-x:hidden;overflow-y:auto;font-family:var(--display)}
 #props.open{visibility:visible}
 .pr-wrap{position:relative;display:grid;grid-template-columns:minmax(300px,30vw) 1fr;gap:4vw;padding:176px 48px 56px;min-height:100%;box-sizing:border-box;align-items:start;z-index:2}
-.pr-no{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);margin-bottom:18px}
+.pr-tabs{grid-column:1/-1;display:flex;gap:22px;margin:-28px 0 -1vw;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em}
+.pr-tabs button{padding:2px 0;background:none;border:0;border-bottom:1px solid transparent;font:inherit;letter-spacing:inherit;color:var(--ink-3);cursor:pointer;transition:color .2s,border-color .2s}
+.pr-tabs button:hover{color:var(--ink)}
+.pr-tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.pr-tabs button .k{color:var(--accent);margin-right:6px}
+.pr-swap{transition:opacity .28s ease}
+.pr-swap.out{opacity:0}
 .pr-name{margin:0;font-weight:800;font-stretch:118%;font-size:clamp(40px,4.6vw,76px);line-height:.92;letter-spacing:-.035em}
 .pr-cn{margin-top:16px;font-family:var(--cjk);font-size:14px;color:var(--ink-2);letter-spacing:.06em}
 .pr-desc{margin:26px 0 0;max-width:460px}
@@ -260,6 +266,7 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
 .pr-stats dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-2)}
 .pr-stats dt small{display:block;font-family:var(--cjk);font-size:9px;letter-spacing:.1em;margin-top:3px;color:var(--ink-3)}
 .pr-stats dd{margin:0;font-size:14px;text-align:right}
+.pr-ch:empty{display:none}
 .pr-ch{display:flex;flex-direction:column;gap:0;margin-top:26px;max-width:460px}
 .pr-ch button{display:flex;align-items:baseline;gap:12px;width:100%;padding:9px 2px;background:none;border:0;border-bottom:1px solid rgba(17,18,22,.1);font:inherit;color:var(--ink-2);cursor:pointer;text-align:left;transition:color .2s,padding .3s cubic-bezier(.16,1,.3,1)}
 .pr-ch button .n{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-3);width:22px}
@@ -271,7 +278,7 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
 .pr-ch button.on .n{color:var(--accent)}
 .pr-ch button.on .t::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 8px 2px 0}
 .pr-media{min-width:0}
-.pr-video{position:relative;aspect-ratio:16/9;background:#111216;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(17,18,22,.45)}
+.pr-video{position:relative;aspect-ratio:var(--ar,16/9);max-width:calc(74vh * var(--arn,1.778));background:#111216;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(17,18,22,.45)}
 .pr-video video{display:block;width:100%;height:100%;object-fit:cover}
 #props .pr-prog{position:relative;opacity:1;margin-top:10px;left:auto;top:auto;width:auto}
 .lb-tk{position:absolute;inset:0;pointer-events:none}
@@ -289,6 +296,7 @@ footer{position:absolute;left:48px;right:48px;bottom:32px;display:flex;justify-c
 @media (max-width:760px){
   .pr-wrap{grid-template-columns:1fr;padding:150px 20px 48px;gap:28px}
   .pr-media{order:-1}
+  .pr-tabs{order:-2;margin:-14px 0 -8px}
   .pr-shots{overflow-x:auto;padding-bottom:6px}
   .pr-shots button{height:110px}
 }
@@ -980,13 +988,14 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
     <a class="brand" href="#" id="prLogo" aria-label="WEN STUDIO · 返回首页"><span class="wen" aria-hidden="true">WEN STUDIO</span></a>
     <button class="ab-back" type="button" id="prBack">← BACK<span class="bk-cn"> · 返回</span></button>
   </div>
-  <div class="ab-label">(03) — PROPS · 道具<br><span>BLENDER · SUBSTANCE 3D PAINTER</span></div>
+  <div class="ab-label">(03) — PROPS · 道具</div>
   <div class="pr-wrap">
-    <div class="pr-text">
-            <h1 class="pr-name">Original<br>Nightstand</h1>
-      <div class="pr-cn">原创床头柜 · 2026</div>
-      <p class="pr-desc"><span class="cn">一件原创床头柜道具：从参考与草图出发，在 Blender 中建模、整理拓扑并展 UV，再用 Substance 3D Painter 制作 PBR 贴图并渲染，最后导入《模拟人生 4》，做成游戏里能用的自制家具。</span><span class="en" lang="en">An original nightstand prop from start to finish: concept sketch, modeling, topology and UVs in Blender, PBR texturing in Substance 3D Painter and the final render, then imported into The Sims 4 as a working custom object.</span></p>
-      <dl class="pr-stats">
+    <div class="pr-tabs" id="prTabs" role="group" aria-label="切换作品"><button type="button" aria-pressed="true" data-k="0"><span class="k">01</span>NIGHTSTAND</button><button type="button" aria-pressed="false" data-k="1"><span class="k">02</span>HOUSE</button></div>
+    <div class="pr-text pr-swap">
+            <h1 class="pr-name" id="prName">Original<br>Nightstand</h1>
+      <div class="pr-cn" id="prCnT">原创床头柜 · 2026</div>
+      <p class="pr-desc" id="prDesc"><span class="cn">一件原创床头柜道具：从参考与草图出发，在 Blender 中建模、整理拓扑并展 UV，再用 Substance 3D Painter 制作 PBR 贴图并渲染，最后导入《模拟人生 4》，做成游戏里能用的自制家具。</span><span class="en" lang="en">An original nightstand prop from start to finish: concept sketch, modeling, topology and UVs in Blender, PBR texturing in Substance 3D Painter and the final render, then imported into The Sims 4 as a working custom object.</span></p>
+      <dl class="pr-stats" id="prStats">
         <div><dt>TRIS<small>三角面</small></dt><dd>4,224</dd></div>
         <div><dt>TEXTURE<small>贴图</small></dt><dd>4096 × 1 set</dd></div>
         <div><dt>SOFTWARE<small>软件</small></dt><dd>Blender · Substance 3D Painter</dd></div>
@@ -994,7 +1003,7 @@ body.hin #bgm{animation:hRight .8s cubic-bezier(.16,1,.3,1) 1.55s both}
       </dl>
       <div class="pr-ch" id="prCh" role="group" aria-label="流程章节"></div>
     </div>
-    <div class="pr-media">
+    <div class="pr-media pr-swap">
       <div class="pr-video"><video id="prV" muted playsinline loop preload="metadata" poster="props/n_poster.jpg"></video></div>
       <div class="lb-prog pr-prog"><span class="tm" id="prCur">0:00</span><div class="trk" id="prTrk" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="prFill"></i><span class="lb-tk" id="prTk"></span><b id="prKnob"></b></div><span class="tm" id="prDur">0:00</span></div>
       <div class="pr-shots" id="prShots"></div>
@@ -2272,9 +2281,21 @@ function lbProgTick(){
 })();
 
 /* ===================== PROPS 道具页 ===================== */
-const PROPS = [{ v: "props/n_video.mp4",
+const PROPS = [{ v: "props/n_video.mp4", poster: "props/n_poster.jpg", ar: [16, 9],
+  name: "Original<br>Nightstand", cn: "原创床头柜 · 2026",
+  d: "一件原创床头柜道具：从参考与草图出发，在 Blender 中建模、整理拓扑并展 UV，再用 Substance 3D Painter 制作 PBR 贴图并渲染，最后导入《模拟人生 4》，做成游戏里能用的自制家具。",
+  de: "An original nightstand prop from start to finish: concept sketch, modeling, topology and UVs in Blender, PBR texturing in Substance 3D Painter and the final render, then imported into The Sims 4 as a working custom object.",
+  st: [["TRIS", "三角面", "4,224"], ["TEXTURE", "贴图", "4096 × 1 set"], ["SOFTWARE", "软件", "Blender · Substance 3D Painter"], ["IN GAME", "游戏内", "The Sims 4 · Custom Content"]],
   ch: [[3.6, "概念", "Concept"], [10.6, "建模", "Modeling"], [33.6, "拓扑与 UV", "Topology & UV"], [39.8, "贴图", "Texturing"], [46.8, "成品", "Final"]],
-  shots: [["props/n_render", "FINAL RENDER", "成品渲染"], ["props/n_model", "MODEL · BLENDER", "白模"], ["props/n_texture", "TEXTURING · SUBSTANCE", "贴图"], ["props/n_s4s", "SIMS 4 STUDIO", "导入"], ["props/n_sims", "IN GAME · THE SIMS 4", "游戏内"]] }];
+  shots: [["props/n_render", "FINAL RENDER", "成品渲染"], ["props/n_model", "MODEL · BLENDER", "白模"], ["props/n_texture", "TEXTURING · SUBSTANCE", "贴图"], ["props/n_s4s", "SIMS 4 STUDIO", "导入"], ["props/n_sims", "IN GAME · THE SIMS 4", "游戏内"]] },
+ { v: "props/h_video.mp4", poster: "props/h_poster.jpg", ar: [4, 5],
+  name: "House", cn: "2026",
+  d: "一座风格化的俯视角小屋：圆顶塔楼、望远镜、风向鸡和炊烟，配上草地、木栅栏和树。在 Blender 中完成建模、材质、打光与渲染。下方截图依次是线框、白模、材质和打光。",
+  de: "A stylized isometric house with a domed tower, telescope, weathervane and chimney smoke on a small grass tile. Modeled, shaded, lit and rendered in Blender. The shots below show wireframe, clay, materials and lighting.",
+  st: [["TRIS", "三角面", "18,179"], ["STYLE", "风格", "Stylized"], ["SOFTWARE", "软件", "Blender"], ["RENDER", "渲染", "2000 × 2500"]],
+  ch: [],
+  shots: [["props/h_wire", "WIREFRAME", "线框"], ["props/h_clay", "CLAY", "白模"], ["props/h_mat", "MATERIALS", "材质"], ["props/h_light", "LIGHTING", "打光"]] }];
+let prK = 0;
 const PBLOB = [];
 window.openProps = () => openProps();
 const props = document.getElementById("props"), prV = document.getElementById("prV");
@@ -2282,26 +2303,42 @@ const prSrc = i => PBLOB[i] || (useAV1 ? PROPS[i].v.replace(".mp4", ".av1.mp4") 
 const prViewEl = document.getElementById("prView");
 const prViewOpen = () => !prViewEl.hidden;
 function prView(on, k){
-  if (on){ const sh = PROPS[0].shots[k]; document.getElementById("prViewImg").src = sh[0] + ".webp"; document.getElementById("prViewImg").alt = sh[1];
+  if (on){ const sh = PROPS[prK].shots[k]; document.getElementById("prViewImg").src = sh[0] + ".webp"; document.getElementById("prViewImg").alt = sh[1];
     document.getElementById("prViewCap").textContent = `${sh[1]} · ${sh[2]}`; prViewEl.hidden = false; document.getElementById("prViewX").focus({ preventScroll: true }); }
   else prViewEl.hidden = true;
 }
 document.getElementById("prViewX").addEventListener("click", () => prView(false));
 prViewEl.addEventListener("click", e => { if (e.target === prViewEl) prView(false); });
-(() => { const P = PROPS[0], box = document.getElementById("prCh"), sh = document.getElementById("prShots");
-  P.ch.forEach(([t, cn, en], k) => { const b = document.createElement("button"); b.type = "button";
-    b.innerHTML = `<span class="n">${String(k + 1).padStart(2, "0")}</span><span class="t">${en}<small>${cn}</small></span><span class="s">${fmtT(t)}</span>`;
-    b.addEventListener("click", () => { prV.currentTime = t; prV.play().catch(() => {}); }); box.append(b); });
-  P.shots.forEach(([f, en, cn], k) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `${en} · 查看大图`);
-    b.innerHTML = `<img src="${f}_s.webp" alt="${en}" loading="lazy"><span>${en}<small>${cn}</small></span>`;
-    b.addEventListener("click", () => prView(true, k)); sh.append(b); });
-  const trk = document.getElementById("prTrk"); let drag = false, tkd = 0;
+let tkd = 0;
+(() => { const box = document.getElementById("prCh"), sh = document.getElementById("prShots"), pv = document.querySelector(".pr-video");
+  const esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  function build(k){ const P = PROPS[k]; prK = k; tkd = 0;
+    document.getElementById("prName").innerHTML = P.name; document.getElementById("prCnT").textContent = P.cn;
+    document.getElementById("prDesc").innerHTML = `<span class="cn">${esc(P.d)}</span><span class="en" lang="en">${esc(P.de)}</span>`;
+    document.getElementById("prStats").innerHTML = P.st.map(([e, c, v]) => `<div><dt>${e}<small>${c}</small></dt><dd>${esc(v)}</dd></div>`).join("");
+    pv.style.setProperty("--ar", `${P.ar[0]}/${P.ar[1]}`); pv.style.setProperty("--arn", (P.ar[0] / P.ar[1]).toFixed(4));
+    box.innerHTML = ""; sh.innerHTML = ""; document.getElementById("prTk").innerHTML = "";
+    P.ch.forEach(([t, cn, en], j) => { const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = `<span class="n">${String(j + 1).padStart(2, "0")}</span><span class="t">${en}<small>${cn}</small></span><span class="s">${fmtT(t)}</span>`;
+      b.addEventListener("click", () => { prV.currentTime = t; prV.play().catch(() => {}); }); box.append(b); });
+    P.shots.forEach(([f, en, cn], j) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `${en} · 查看大图`);
+      b.innerHTML = `<img src="${f}_s.webp" alt="${en}" loading="lazy"><span>${en}<small>${cn}</small></span>`;
+      b.addEventListener("click", () => prView(true, j)); sh.append(b); });
+    document.querySelectorAll("#prTabs button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.k === k ? "true" : "false"));
+  }
+  window.__prLoad = () => { const u = prSrc(prK); prV.poster = PROPS[prK].poster; if (!prV.src || !prV.src.endsWith(u)) prV.src = u; prV.preload = "auto"; try { prV.currentTime = 0; } catch (e) {} prV.play().catch(() => {}); };
+  const swaps = document.querySelectorAll("#props .pr-swap");
+  document.getElementById("prTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || +b.dataset.k === prK) return;
+    const k = +b.dataset.k; swaps.forEach(x => x.classList.add("out")); prV.pause();
+    setTimeout(() => { build(k); codecReady.then(window.__prLoad); swaps.forEach(x => x.classList.remove("out")); if (innerWidth <= 760) props.scrollTo({ top: 0, behavior: "smooth" }); }, reduce ? 0 : 280); });
+  build(0);
+  const trk = document.getElementById("prTrk"); let drag = false;
   const seek = e => { const r = trk.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (prV.duration) prV.currentTime = u * prV.duration; };
   trk.addEventListener("pointerdown", e => { e.preventDefault(); trk.setPointerCapture(e.pointerId); trk.classList.add("drag"); drag = true; seek(e); });
   trk.addEventListener("pointermove", e => { if (drag) seek(e); });
   const up = () => { drag = false; trk.classList.remove("drag"); }; trk.addEventListener("pointerup", up); trk.addEventListener("pointercancel", up);
   trk.addEventListener("keydown", e => { if (!prV.duration) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); prV.currentTime = Math.max(0, Math.min(prV.duration, prV.currentTime + (e.key === "ArrowRight" ? 5 : -5))); } });
-  const tick = () => { if (!propsOpen) return;
+  const tick = () => { if (!propsOpen) return; const P = PROPS[prK];
     const d = prV.duration || 0, u = d ? prV.currentTime / d : 0;
     document.getElementById("prFill").style.transform = `scaleX(${u.toFixed(4)})`; document.getElementById("prKnob").style.left = (u * 100).toFixed(3) + "%";
     document.getElementById("prCur").textContent = fmtT(prV.currentTime); document.getElementById("prDur").textContent = fmtT(d); trk.setAttribute("aria-valuenow", Math.round(u * 100));
@@ -2315,7 +2352,7 @@ function openProps(){
   propsOpen = true; inZone = false;
   prAnims.forEach(a => a.cancel()); prAnims = [];
   props.classList.add("open"); props.setAttribute("aria-hidden", "false"); props.scrollTop = 0;
-  codecReady.then(() => { const u = prSrc(0); if (!prV.src || !prV.src.endsWith(u)) prV.src = u; prV.preload = "auto"; try { prV.currentTime = 0; } catch (e) {} prV.play().catch(() => {}); });
+  codecReady.then(window.__prLoad);
   requestAnimationFrame(window.__prTick);
   const D0 = reduce ? 0 : 1;
   const A = (el, kf, o) => { const a = el.animate(kf, { fill: "both", easing: "cubic-bezier(.2,.8,.2,1)", ...o, duration: (o.duration || 600) * D0, delay: (o.delay || 0) * D0 }); prAnims.push(a); return a; };
@@ -2513,8 +2550,8 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
    切回简体时把原文放回去。之后页面上新出现的文字（比如切换角色时的解说）也会自动转换。 */
 (() => {
   const WORDS = { "卷发": "捲髮", "金发": "金髮", "短发": "短髮", "撩发": "撩髮", "头发": "頭髮", "发型": "髮型", "联系": "聯繫", "系带": "繫帶", "制作": "製作", "复制": "複製", "定制": "定製" };
-  const S = "买竖岗热户样拟戏报创扑柜历广叙风览营题国负责软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电";
-  const T = "買豎崗熱戶樣擬戲報創撲櫃歷廣敘風覽營題國負責軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電";
+  const S = "买竖岗热户样拟戏报创扑柜历广叙风览营题国负责软册听欢团还评论删颜学阳块临夸宝云饱满弥应该树叶纸吗台与专业东两个为乐习于亲从们会传体侧关内冲击则别动劳势区单厂压参双发叠号后启哑唤嚣围图场声处备复头夹实对导将层属师带帧并开张录态惯战拥择换据数时术机来构枪标档没泽测滚滩灯点爱状独环现画盏盘础离种稳简类约纹细织终经结绕给统绪绳缓编缠缩网职联肤胶脑艺节衔装裤见观视觉计让议讯记设证试话详说请调谐质贴跃践车转轴轻载输达过运这进连迟选邮采释里针钉铆银键镜镯镶长门闭间队隐静页项顾顿频飞验着电远鸡栏楼线顺圆顶烟";
+  const T = "買豎崗熱戶樣擬戲報創撲櫃歷廣敘風覽營題國負責軟冊聽歡團還評論刪顏學陽塊臨誇寶雲飽滿彌應該樹葉紙嗎臺與專業東兩個為樂習於親從們會傳體側關內衝擊則別動勞勢區單廠壓參雙發疊號後啟啞喚囂圍圖場聲處備複頭夾實對導將層屬師帶幀並開張錄態慣戰擁擇換據數時術機來構槍標檔沒澤測滾灘燈點愛狀獨環現畫盞盤礎離種穩簡類約紋細織終經結繞給統緒繩緩編纏縮網職聯膚膠腦藝節銜裝褲見觀視覺計讓議訊記設證試話詳說請調諧質貼躍踐車轉軸輕載輸達過運這進連遲選郵採釋裡針釘鉚銀鍵鏡鐲鑲長門閉間隊隱靜頁項顧頓頻飛驗著電遠雞欄樓線順圓頂煙";
   const MAP = new Map(); [...S].forEach((c, i) => MAP.set(c, [...T][i]));
   const WRE = new RegExp(Object.keys(WORDS).join("|"), "g"), CJK = /[一-鿿]/;
   const toT = x => x.replace(WRE, m => WORDS[m]).replace(/[一-鿿]/g, c => MAP.get(c) || c);
@@ -2571,8 +2608,8 @@ addEventListener("resize", () => { if (!lbOpen) return; const T = lbTarget(); Ob
     window.__gateTick(share - done);
   })));
   // 画册缩略图：先进浏览器缓存
-  const prP = codecReady.then(async () => { try { const r = await fetch(prSrc(0)); if (r.ok) PBLOB[0] = URL.createObjectURL(await r.blob()); } catch (e) {} window.__gateTick(PW);
-    await Promise.all(PROPS[0].shots.map(s => new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = s[0] + "_s.webp"; }))); });
+  const prP = codecReady.then(async () => { await Promise.all(PROPS.map(async (P, i) => { try { const r = await fetch(prSrc(i)); if (r.ok) PBLOB[i] = URL.createObjectURL(await r.blob()); } catch (e) {} window.__gateTick(PW / PROPS.length); }));
+    await Promise.all(PROPS.flatMap(P => P.shots).map(s => new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = s[0] + "_s.webp"; }))); });
   const adP = codecReady.then(() => Promise.all(ADS.map(async (u, i) => { try { const r = await fetch(adSrc(i)); if (r.ok) ABLOB[i] = URL.createObjectURL(await r.blob()); } catch (e) {} window.__gateTick(AW / 2); })));
   const alP = Promise.all(AL.map(a => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => { window.__gateTick(); res(); }; im.src = alSrc(a.i, "s"); })));
   // 进度条动画：就算图片已经在缓存里，也完整走一遍加载过程（至少约 2.6 秒），真实加载慢的话就等真实进度
